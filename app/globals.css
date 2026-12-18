@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), serif;
+  --font-sans: var(--font-manrope), sans-serif;
+
+  /* PROVISIONALES: se sustituyen por los hex de Figma */
+  --color-cream: #f7f5ef;
+  --color-sand: #ece7da;
+  --color-ink: #1c1b19;
+  --color-ink-soft: #2a2825;
+  --color-accent: #8a6a43;
+}
