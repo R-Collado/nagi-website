@@ -79,3 +79,20 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .room-reveal {
+    animation: room-reveal 450ms ease-out;
+  }
+
+  @keyframes room-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

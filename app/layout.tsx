@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
 
 const cormorant = Cormorant_Garamond({
     subsets: ['latin'],
@@ -28,9 +29,10 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
-            <body className="bg-cream font-sans text-body text-ink antialiased">
+            <body id="top" className="bg-cream font-sans text-body text-ink antialiased">
                 <Header />
                 {children}
+                <Footer />
             </body>
         </html>
     );
