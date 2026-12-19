@@ -96,8 +96,8 @@ export function Footer() {
                         Back to top <span aria-hidden="true" className="text-xl">↑</span>
                     </a>
                     <span>© NAGI Osaka</span>
-                    <span>Privacy<span className="hidden md:inline"> policy</span></span>
-                    <span>Terms<span className="hidden md:inline"> of use</span></span>
+                    <Link href="/privacy-policy" className="hover:text-gold">Privacy<span className="hidden md:inline"> policy</span></Link>
+                    <Link href="/terms-of-use" className="hover:text-gold">Terms<span className="hidden md:inline"> of use</span></Link>
                 </div>
             </div>
         </footer>
