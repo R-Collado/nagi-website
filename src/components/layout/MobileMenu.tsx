@@ -1,5 +1,6 @@
 'use client';
 
+import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { mainNav } from '@/data/navigation';
@@ -80,6 +81,7 @@ export function MobileMenu() {
                             </li>
                         ))}
                     </ul>
+                    <div className="mt-5 text-sm"><LanguageSelector above alignLeft /></div>
                 </nav>
             )}
         </>

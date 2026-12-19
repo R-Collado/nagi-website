@@ -1,5 +1,6 @@
 'use client';
 
+import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Logo } from '@/components/layout/Logo';
@@ -90,7 +91,7 @@ export function Footer() {
                     })}
                 </nav>
                 <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 gap-y-12 py-8 text-xs text-paper/85 md:flex md:justify-between">
-                    <span className="col-span-2 text-sm md:order-4 md:text-xs">English</span>
+                    <div className="col-span-2 text-sm md:order-4 md:text-xs"><LanguageSelector above alignLeft /></div>
                     <a href="#top" className="flex items-center justify-end gap-3 whitespace-nowrap text-sm hover:text-gold md:order-5 md:text-xs">
                         Back to top <span aria-hidden="true" className="text-xl">↑</span>
                     </a>

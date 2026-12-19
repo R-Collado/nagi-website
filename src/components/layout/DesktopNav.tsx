@@ -1,5 +1,6 @@
 'use client';
 
+import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { mainNav } from '@/data/navigation';
@@ -18,6 +19,7 @@ export function DesktopNav() {
                     {navItem.label}
                 </Link>
             ))}
+            <div className="text-sm"><LanguageSelector compact /></div>
         </nav>
     );
 }

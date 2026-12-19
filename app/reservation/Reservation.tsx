@@ -1,5 +1,6 @@
 'use client';
 
+import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -29,7 +30,7 @@ function Progress({ step }: { step: number }) {
                 <span className={`grid size-7 place-items-center rounded-full border text-xs ${i <= step ? 'bg-night text-paper' : 'border-stone'}`}>{i < step ? '✓' : i+1}</span>{name}
             </li>)}
         </ol>
-        <span className="hidden lg:block">English　/　JPY</span>
+        <div className="hidden items-center gap-3 lg:flex"><LanguageSelector /> /　JPY</div>
         <span className="lg:hidden">{step+1} / 4　 {steps[step]}</span>
         <span className="absolute top-17 left-0 h-0.5 bg-ink lg:hidden" style={{width: (step+1)*25+'%'}} />
     </header>;
