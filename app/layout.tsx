@@ -1,10 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { BookingPolicyDialog } from '@/components/ui/BookingPolicyDialog';
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import './globals.css';
+import { IntroLoader } from '@/components/layout/IntroLoader';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
+
+// Inline the small wordmark so the intro never waits for a separate request.
+const wordmark = readFileSync('public/images/logo.svg', 'base64');
 
 const cormorant = Cormorant_Garamond({
     subsets: ['latin'],
@@ -32,6 +37,7 @@ export default function RootLayout({
     return (
         <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
             <body id="top" className="bg-cream font-sans text-body text-ink antialiased">
+                <IntroLoader wordmark={wordmark} />
                 <SmoothScroll />
                 <BookingPolicyDialog>
                     <Header />

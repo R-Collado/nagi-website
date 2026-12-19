@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>NAGI — 凪</title>
+  <rect width="64" height="64" rx="11" fill="#191A17"/>
+  <g fill="#D4BA8E">
+    <path d="M11 8 18 11H45L48 7.5 54 12 51 14C50.6 31 51.8 43 55 47L58 39H59L58 51C60 56 58 59 54 57 45 52 44.8 32 45 14H17V25C17 41 14 51 6 57L5 56C10 48 11 37 11 25Z"/>
+    <path d="M20 27 27 28 25 30V50H30V18L37.5 19 36 21V34H37L40.5 30 44 35V37H36V50H39L42.5 46 47 51V53H15L14 50H20Z"/>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+#nagi-intro:modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-night);
+    touch-action: none;
+    animation: intro-out 475ms ease-in-out 575ms forwards;
+}
+
+#nagi-intro::backdrop {
+    background: transparent;
+}
+
+#nagi-intro > div {
+    position: relative;
+    width: 122px;
+    --gap: 20px;
+}
+
+@media (min-width: 48rem) {
+    #nagi-intro > div {
+        width: 182px;
+        --gap: 30px;
+    }
+}
+
+#nagi-intro [aria-hidden] {
+    aspect-ratio: 126 / 20;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    background: var(--color-cream);
+    animation: intro-wordmark 350ms ease-out both;
+}
+
+#nagi-intro span {
+    position: absolute;
+    inset: calc(100% + var(--gap)) 0 auto;
+    height: 1px;
+    background: #d4ba8e33;
+}
+
+#nagi-intro span::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: #d4ba8e;
+    transform-origin: left;
+    animation: intro-fill 705ms ease-in-out 30ms both;
+}
+
+@keyframes intro-wordmark {
+    from { opacity: .15; }
+    to { opacity: 1; }
+}
+
+@keyframes intro-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes intro-out {
+    to { opacity: 0; }
+}
