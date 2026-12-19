@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import entrance from '@/images/location/entrance.webp';
@@ -51,9 +52,9 @@ export function Location() {
                     >
                         Get directions <ArrowUpRight className="size-4" />
                     </a>
-                    <button disabled className={linkStyle}>
+                    <Link href="/location#guide" className={linkStyle}>
                         Explore Kitahama <ArrowUpRight className="size-4" />
-                    </button>
+                    </Link>
                 </div>
             </div>
         </section>

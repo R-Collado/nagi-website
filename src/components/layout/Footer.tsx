@@ -10,14 +10,14 @@ const groups = [
         links: [
             { label: 'Rooms & suites', href: '/rooms' },
             { label: 'Dining & bar', href: '/dining' },
-            { label: 'Wellness', href: '/#wellness' },
+            { label: 'Wellness', href: '/wellness' },
         ],
     },
     {
         title: 'Your visit',
         mobileTitle: 'Plan your stay',
         links: [
-            { label: 'Location & access', href: '/#location' },
+            { label: 'Location & access', href: '/location' },
             { label: 'Guest information', href: '/rooms#guest-info' },
             { label: 'FAQs', href: '/rooms#guest-info' },
         ],
@@ -33,12 +33,13 @@ const groups = [
 ];
 
 export function Footer() {
-    if (usePathname() === '/dining') {
+    const path = usePathname();
+    if (path === '/dining' || path === '/wellness' || path === '/location') {
         return (
             <footer className="flex bg-night px-[5%] text-paper items-center justify-between gap-6 border-t border-stone/25 py-12 text-sm">
                 <Logo />
                 <span className="mr-auto hidden md:block">Kitahama, Osaka, Japan</span>
-                <span className="hidden md:block">Dining &amp; Bar</span>
+                {path === '/dining' && <span className="hidden md:block">Dining &amp; Bar</span>}
                 <a href="#top" className="md:ml-[8%]">Back to top　↑</a>
             </footer>
         );

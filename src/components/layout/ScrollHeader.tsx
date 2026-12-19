@@ -4,11 +4,12 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type ReactNode } from 'react';
 
 export function ScrollHeader({ children }: { children: ReactNode }) {
-    const dining = usePathname() === '/dining';
+    const path = usePathname();
+    const staticHeader = path === '/dining' || path === '/wellness' || path === '/location';
     const header = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        if (dining) return;
+        if (staticHeader) return;
         const element = header.current!;
         let pivot = window.scrollY;
 
@@ -31,9 +32,9 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
         update();
         window.addEventListener('scroll', update, { passive: true });
         return () => window.removeEventListener('scroll', update);
-    }, [dining]);
+    }, [staticHeader]);
 
-    if (dining) {
+    if (staticHeader) {
         return <header className="absolute inset-x-0 top-0 z-50 text-paper">{children}</header>;
     }
 

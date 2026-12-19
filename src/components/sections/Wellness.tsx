@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import baths from '@/images/wellness/private-baths.webp';
@@ -8,6 +9,7 @@ const experiences = [
     {
         title: 'Private baths',
         photo: baths,
+        href: '/wellness#baths',
         alt: 'Steam rising from a stone bath beside a garden lantern',
         layout: 'sm:row-span-2 sm:row-start-2 lg:row-span-3 lg:row-start-1',
         crop: 'object-[center_70%] lg:aspect-[2/3]',
@@ -15,6 +17,7 @@ const experiences = [
     {
         title: 'Tea rituals',
         photo: tea,
+        href: '/wellness#tea',
         alt: 'Tea being poured into a ceramic cup',
         layout: 'sm:col-start-2 sm:row-start-2 lg:row-start-1',
         crop: 'lg:aspect-[5/3]',
@@ -22,6 +25,7 @@ const experiences = [
     {
         title: 'In-room treatments',
         photo: treatments,
+        href: '/wellness#treatments',
         alt: 'Warm oil being poured into a therapist’s palm',
         layout: 'sm:col-start-2 sm:row-start-3 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:self-end',
         crop: 'lg:aspect-[4/5]',
@@ -44,24 +48,24 @@ export function Wellness() {
                     <p className="mt-5 hidden lg:block">A private bath, a cup of tea, a moment entirely your own.</p>
                 </div>
 
-                {experiences.map(({ title, photo, alt, layout, crop }) => (
-                    <figure data-scroll-reveal="" key={title} className={`relative flex flex-col ${layout}`}>
+                {experiences.map(({ title, photo, alt, layout, crop, href }) => (
+                    <Link href={href} data-scroll-reveal="" key={title} className={`relative flex flex-col ${layout}`}>
                         <Image
                             src={photo}
                             alt={alt}
                             sizes="(min-width: 1440px) 465px, (min-width: 1024px) 33vw, (min-width: 640px) 45vw, 95vw"
                             className={`aspect-video w-full flex-1 object-cover sm:aspect-[4/3] ${crop}`}
                         />
-                        <figcaption className="absolute inset-0 flex items-center justify-center bg-black/35 font-serif text-title font-light sm:items-end sm:pb-5 lg:static lg:mt-4 lg:justify-between lg:bg-transparent lg:pb-0 lg:text-caption lg:italic">
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/35 font-serif text-title font-light sm:items-end sm:pb-5 lg:static lg:mt-4 lg:justify-between lg:bg-transparent lg:pb-0 lg:text-caption lg:italic">
                             <span>{title}</span>
                             <ArrowUpRight className="hidden size-5 lg:block" />
-                        </figcaption>
-                    </figure>
+                        </span>
+                    </Link>
                 ))}
 
-                <button data-scroll-reveal="" disabled className="mt-6 inline-flex items-center gap-4 justify-self-center border-b pb-1 text-sm sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-end lg:justify-self-start">
+                <Link href="/wellness" data-scroll-reveal="" className="mt-6 inline-flex items-center gap-4 justify-self-center border-b pb-1 text-sm sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-end lg:justify-self-start">
                     Explore wellness <ArrowUpRight className="size-4" />
-                </button>
+                </Link>
             </div>
         </section>
     );
