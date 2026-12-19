@@ -4,7 +4,8 @@ import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import { rooms } from '@/data/rooms';
-import emptyPlan from '@/images/plan/00-none.webp';
+import { RoomPlan } from '@/components/ui/RoomPlan';
+import Link from 'next/link';
 
 const linkStyle = 'inline-flex cursor-pointer items-center gap-4 border-b pb-1 text-sm hover:text-taupe';
 const titleStyle = 'font-serif text-title font-light';
@@ -22,38 +23,7 @@ export function Rooms() {
         dialog.current?.scrollTo(0, 0);
     }
 
-    const plan = (
-        <figure>
-            <div className="relative">
-                <div className="grid isolate">
-                    {[emptyPlan, ...rooms.map(item => item.plan)].map(image => (
-                        <Image
-                            key={image.src}
-                            src={image}
-                            alt="Hotel plan around the central courtyard"
-                            aria-hidden={image !== (room?.plan ?? emptyPlan)}
-                            sizes="(min-width: 1024px) 50vw, 95vw"
-                            className="col-start-1 row-start-1 w-full mix-blend-plus-lighter motion-safe:transition-opacity motion-safe:duration-500 aria-hidden:opacity-0"
-                        />
-                    ))}
-                </div>
-                {rooms.map((item, index) => (
-                    <button
-                        key={item.number}
-                        type="button"
-                        style={item.marker}
-                        aria-label={`Show ${item.number} ${item.name}`}
-                        aria-pressed={selected === index}
-                        onClick={() => setSelected(index)}
-                        className="absolute size-11 -translate-1/2 cursor-pointer rounded-full hover:ring-1 hover:ring-taupe focus-visible:outline-2"
-                    />
-                ))}
-            </div>
-            <figcaption aria-live="polite" className="mx-auto mt-5 w-5/6 border-t border-stone pt-4 font-serif text-caption font-light">
-                {room ? <>{room.number}　<em>{room.name} · {room.view}</em></> : 'Select a room'}
-            </figcaption>
-        </figure>
-    );
+    const plan = <RoomPlan selected={selected} onSelect={setSelected} />;
 
     return (
         <section id="rooms" aria-labelledby="rooms-title" className="bg-sand py-14 lg:bg-cream lg:pt-12 lg:pb-24">
@@ -65,9 +35,9 @@ export function Rooms() {
                             Rooms &amp; <em>suites</em>
                         </h2>
                     </div>
-                    <button disabled className="hidden items-center gap-4 border-b pb-1 text-sm lg:inline-flex">
+                    <Link href="/rooms" className="hidden items-center gap-4 border-b pb-1 text-sm lg:inline-flex">
                         View all rooms <ArrowUpRight className="size-4" />
-                    </button>
+                    </Link>
                 </div>
 
                 <div className="mt-8 lg:hidden">

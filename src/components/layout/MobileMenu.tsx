@@ -14,10 +14,18 @@ export function MobileMenu() {
             if (event.key === 'Escape') setIsMenuOpen(false);
         };
 
+        const closeOnNavigation = (event: MouseEvent) => {
+            if (event.target instanceof Element && event.target.closest('header a[href]')) {
+                setIsMenuOpen(false);
+            }
+        };
+
+        document.addEventListener('click', closeOnNavigation);
         document.addEventListener('keydown', closeOnEscape);
         document.body.style.overflow = 'hidden';
 
         return () => {
+            document.removeEventListener('click', closeOnNavigation);
             document.removeEventListener('keydown', closeOnEscape);
             document.body.style.overflow = '';
         };
@@ -65,7 +73,6 @@ export function MobileMenu() {
                             >
                                 <Link
                                     href={navItem.href}
-                                    onClick={() => setIsMenuOpen(false)}
                                     className="block py-5 font-serif text-title font-light"
                                 >
                                     {navItem.label}

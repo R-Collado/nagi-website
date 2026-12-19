@@ -5,7 +5,7 @@ const groups = [
     {
         title: 'Explore',
         links: [
-            { label: 'Rooms & suites', href: '/#rooms' },
+            { label: 'Rooms & suites', href: '/rooms' },
             { label: 'Dining & bar', href: '/#dining' },
             { label: 'Wellness', href: '/#wellness' },
         ],
@@ -15,8 +15,8 @@ const groups = [
         mobileTitle: 'Plan your stay',
         links: [
             { label: 'Location & access', href: '/#location' },
-            { label: 'Guest information' },
-            { label: 'FAQs' },
+            { label: 'Guest information', href: '/rooms#guest-info' },
+            { label: 'FAQs', href: '/rooms#guest-info' },
         ],
     },
     {
