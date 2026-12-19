@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { BookingCalendar } from '@/components/sections/BookingCalendar';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 
 function osakaToday() {
@@ -26,53 +27,62 @@ function Chevron() {
     );
 }
 
-function DateField({ label, value, min, onChange }: {
+function DateField({ label, value, arrival, onChange }: {
     label: string;
     value: string;
-    min?: string;
+    arrival?: string;
     onChange: (date: string) => void;
 }) {
+    const [today, setToday] = useState('');
+    const min = arrival === undefined || !today
+        ? today
+        : nextDay(arrival > today ? arrival : today);
+
     return (
-        <label className={labelStyle}>
-            {label}
-            <span className={fieldStyle}>
-                <span aria-hidden="true">
+        <div className="min-w-0">
+            <input type="hidden" name={label.toLowerCase()} value={value} />
+            <button
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded={Boolean(today)}
+                onClick={() => setToday(osakaToday())}
+                className={`${labelStyle} block w-full cursor-pointer text-left`}
+            >
+                {label}
+                <span className={fieldStyle}>
                     {value ? new Date(value).toLocaleDateString('en-GB', {
                         day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC',
                     }) : 'Select date'}
+                    <Chevron />
                 </span>
-                <Chevron />
-                <input
-                    type="date"
-                    name={label.toLowerCase()}
-                    required
-                    min={min}
+            </button>
+            {today && (
+                <BookingCalendar
+                    label={label}
                     value={value}
-                    onChange={event => onChange(event.target.value)}
-                    className="absolute inset-0 size-full cursor-pointer opacity-0 focus-visible:bg-night focus-visible:opacity-100 focus-visible:scheme-dark [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:size-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                    min={min}
+                    today={today}
+                    onSelect={onChange}
+                    onClose={() => setToday('')}
                 />
-            </span>
-        </label>
+            )}
+        </div>
     );
 }
 
 export function BookingForm() {
-    const [today, setToday] = useState('');
     const [arrival, setArrival] = useState('');
     const [departure, setDeparture] = useState('');
 
     return (
         <form
             aria-label="Stay dates and guests"
-            onFocus={() => setToday(osakaToday())}
-            onPointerDown={() => setToday(osakaToday())}
             onSubmit={event => event.preventDefault()}
             className="grid grid-cols-3 items-end gap-x-3 gap-y-8 border-b border-paper/20 py-10 sm:gap-x-6 md:grid-cols-[repeat(3,minmax(0,1fr))_auto] md:py-12"
         >
             <DateField
                 label="Arrival"
                 value={arrival}
-                min={today}
                 onChange={date => {
                     setArrival(date);
                     if (departure <= date) setDeparture('');
@@ -81,7 +91,7 @@ export function BookingForm() {
             <DateField
                 label="Departure"
                 value={departure}
-                min={arrival || today ? nextDay(arrival || today) : undefined}
+                arrival={arrival}
                 onChange={setDeparture}
             />
             <label className={labelStyle}>
