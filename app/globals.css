@@ -1,4 +1,13 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+dialog, #mobile-menu {
+  overscroll-behavior: contain;
+}
 
 @theme inline {
   --font-serif: var(--font-cormorant), serif;
@@ -94,5 +103,68 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fade {
+    animation: hero-fade 1s ease-out calc(350ms + var(--stagger, 0ms)) backwards;
+  }
+
+  .site-header {
+    transition: top 750ms ease-out, opacity 650ms ease-out, background-color 450ms ease;
+  }
+
+  .site-header:not([data-entered]) {
+    animation: header-entrance 1.8s ease-out 200ms backwards;
+  }
+
+  @keyframes header-entrance {
+    from { opacity: 0; top: -1.25rem; }
+    to { opacity: 1; top: 0; }
+  }
+
+  /* Keep the content accessible even if loading stalls. */
+  body:has([data-background-ready="false"]) .site-header:not([data-entered]),
+  [data-background-ready="false"] .hero-fade {
+    animation: hero-fallback 1s ease-out 2s backwards;
+  }
+
+  .site-header:has(:focus-visible, [aria-expanded="true"]) {
+    animation: none;
+    top: 0 !important;
+    opacity: 1 !important;
+    transition: none;
+  }
+
+
+  .hero-fade:focus-within {
+    opacity: 1 !important;
+  }
+
+  @keyframes hero-fallback {
+    from { opacity: 0; }
+  }
+
+  @keyframes hero-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+.site-header[data-scrolled] {
+  background-color: color-mix(in srgb, var(--color-night) 94%, transparent);
+}
+
+/* Moving top keeps the fixed mobile menu relative to the viewport. */
+.site-header[data-away]:not(:has(:focus-visible, [aria-expanded="true"])) {
+  top: -7rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header[data-away] {
+    transition-duration: 500ms;
   }
 }

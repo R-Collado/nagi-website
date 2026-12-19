@@ -32,6 +32,7 @@ function numberLabel(value: number) {
 }
 
 export function Hero() {
+    const [backgroundReady, setBackgroundReady] = useState(false);
     const [active, setActive] = useState(0);
     const start = useRef<{ x: number; y: number } | null>(null);
 
@@ -41,6 +42,7 @@ export function Hero() {
 
     return (
         <section
+            data-background-ready={backgroundReady}
             aria-label="NAGI hotel"
             aria-roledescription="carousel"
             className="relative isolate touch-pan-y touch-pinch-zoom bg-night text-paper"
@@ -72,7 +74,17 @@ export function Hero() {
                         className={`absolute inset-0 mix-blend-plus-lighter motion-safe:transition-opacity motion-safe:duration-[1200ms] motion-safe:ease-in-out ${index === active ? 'opacity-100' : 'opacity-0'}`}
                     >
                         <source media="(min-width: 40rem), (orientation: landscape)" srcSet={desktop} sizes="100vw" />
-                        <img {...mobile} alt="" className="size-full object-cover sm:object-[65%_center] lg:object-center" />
+                        <img
+                            {...mobile}
+                            alt=""
+                            ref={image => {
+                                // Cached photos can finish loading before hydration.
+                                if (index === active && image?.complete) setBackgroundReady(true);
+                            }}
+                            onLoad={() => index === active && setBackgroundReady(true)}
+                            onError={() => index === active && setBackgroundReady(true)}
+                            className="size-full object-cover sm:object-[65%_center] lg:object-center"
+                        />
                     </picture>
                 ))}
             </div>
@@ -81,18 +93,18 @@ export function Hero() {
 
             <div className="mx-auto flex min-h-svh max-w-360 flex-col items-center justify-between gap-16 px-5 pt-[max(7rem,16svh)] pb-7 text-center sm:px-12 lg:items-start lg:px-10 lg:pt-[max(8rem,31svh)] lg:pb-8 lg:text-left">
                 <div>
-                    <p className="text-eyebrow uppercase lg:text-base">
+                    <p className="hero-fade text-eyebrow uppercase lg:text-base" onAnimationStart={event => { if (event.animationName === "hero-fallback") setBackgroundReady(true); }}>
                         <span className="lg:hidden">Kitahama, Osaka</span>
                         <span className="hidden lg:inline">Osaka, Japan</span>
                     </p>
-                    <h1 className="mt-4 font-serif text-hero leading-none font-light lg:mt-6 lg:text-[clamp(4.5rem,7vw,7.5rem)]">
+                    <h1 className="hero-fade [--stagger:160ms] mt-4 font-serif text-hero leading-none font-light lg:mt-6 lg:text-[clamp(4.5rem,7vw,7.5rem)]">
                         A quiet corner
                         <br />
                         of <em>Osaka.</em>
                     </h1>
                 </div>
 
-                <div className="flex w-full flex-col items-center gap-4 lg:flex-row lg:justify-between">
+                <div className="hero-fade [--stagger:340ms] flex w-full flex-col items-center gap-4 lg:flex-row lg:justify-between">
                     <a href="#booking" className="inline-flex items-center gap-6 border border-paper/80 px-6 py-3.5 text-sm lg:hidden">
                         Book a Stay
                         <ArrowUpRight className="size-4" />
