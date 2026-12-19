@@ -61,4 +61,21 @@
   --text-eyebrow: 0.75rem;
   --text-eyebrow--line-height: 1.5;
   --text-eyebrow--letter-spacing: 0.2em;
+
+  --animate-explore-arrow: explore-arrow 2.8s ease-in-out infinite;
+
+  @keyframes explore-arrow {
+    0%, 40%, 100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    18% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    19% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+  }
 }
