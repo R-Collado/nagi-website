@@ -4,10 +4,61 @@
   --font-serif: var(--font-cormorant), serif;
   --font-sans: var(--font-manrope), sans-serif;
 
-  /* PROVISIONALES: se sustituyen por los hex de Figma */
+  /* Claros */
+  --color-paper: #fffdf6;
+  /* blanco cálido: texto sobre fondos oscuros */
   --color-cream: #f7f5ef;
-  --color-sand: #ece7da;
-  --color-ink: #1c1b19;
-  --color-ink-soft: #2a2825;
-  --color-accent: #8a6a43;
+  /* fondo principal */
+  --color-sand: #edeae1;
+  /* fondo de secciones alternas (Rooms) */
+  --color-stone: #c9c4ba;
+  /* líneas y bordes sobre claro */
+
+  /* Texto */
+  --color-ink: #23221e;
+  /* texto principal */
+  --color-ash: #57554e;
+  /* texto secundario */
+  --color-taupe: #675e52;
+  /* detalles y texto terciario */
+
+  /* Oscuros */
+  --color-night: #191a17;
+  /* secciones oscuras (Wellness, footer) */
+  --color-night-deep: #0e0e0c;
+  --color-night-warm: #0e0a07;
+
+  /* Acento */
+  --color-gold: #c7a77b;
+
+  --text-hero: clamp(3.125rem, 1.667rem + 6.481vw, 7.5rem);
+  /* 50 → 120 */
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: -0.6px;
+
+  --text-heading: clamp(2.4375rem, 1.542rem + 3.981vw, 5.125rem);
+  /* 39 → 82 */
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.6px;
+
+  --text-title: clamp(1.75rem, 1.33rem + 1.85vw, 3rem);
+  /* provisional: 28 → 48 */
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.6px;
+
+  --text-caption: clamp(1.375rem, 1.21rem + 0.74vw, 1.875rem);
+  /* provisional: 22 → 30 */
+  --text-caption--line-height: 1.2;
+  --text-caption--letter-spacing: -1px;
+
+  --text-body: clamp(0.875rem, 0.792rem + 0.37vw, 1.125rem);
+  /* 14 → 18 */
+  --text-body--line-height: 1.6;
+
+  --text-button: 1rem;
+  --text-button--line-height: 1.4;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.5;
+  --text-eyebrow--letter-spacing: 0.2em;
 }
