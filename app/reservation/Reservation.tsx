@@ -1,5 +1,7 @@
 'use client';
 
+import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
+import { bookingPolicy, checkInHour } from '@/data/bookingPolicy';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -61,7 +63,7 @@ function Details({ advance }: { advance: boolean }) {
                 <input required autoComplete={name} name={name} type={type} pattern={type === 'tel' ? '(?=.*[0-9]).{6,}' : '.*\\S.*'} />
             </label>)}
             <label>Estimated arrival<select name="time" defaultValue="16:00 – 17:00">
-                {Array.from({length:9},(_,i) => <option key={i}>{15+i}:00 – {16+i}:00</option>)}
+                {Array.from({length:24-checkInHour},(_,i) => <option key={i}>{checkInHour+i}:00 – {checkInHour+i+1}:00</option>)}
                 <option>Other / unsure</option>
             </select></label>
             <label className="sm:col-span-2">Special requests (optional)
@@ -181,7 +183,13 @@ export function Reservation() {
                         </div>}
                     </aside>
                     {step === 2 && <div>
-                        <label className="mb-7 flex items-center gap-3 text-sm"><input type="checkbox" className="size-5 shrink-0" required />I agree to the booking and cancellation terms.</label>
+                        <div className="mb-7 flex items-center gap-3 text-sm">
+                            <input id="agreement" type="checkbox" className="size-5 shrink-0" required aria-labelledby="agreement-text" />
+                            <span id="agreement-text">
+                                <label htmlFor="agreement">I agree to the </label>
+                                <BookingPolicyButton className="underline underline-offset-4">{bookingPolicy.agreement}</BookingPolicyButton>.
+                            </span>
+                        </div>
                         <button className="primary lg:max-w-86">Confirm reservation</button>
                         <p className="mt-5 text-[13px] text-ash">Demo only. No booking or payment will be made.</p>
                     </div>}

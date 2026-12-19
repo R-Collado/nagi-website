@@ -1,3 +1,4 @@
+import { cancellationDeadline } from '@/data/bookingPolicy';
 import { rooms } from '@/data/rooms';
 import breakfast from '@/images/dining/sumi.webp';
 import tea from '@/images/wellness/tea-rituals.webp';
@@ -31,13 +32,17 @@ export const base = (room: Stay['room']) => [32000,42000,68000,112000][Number(ro
 
 export function quote(s: Stay) {
     const nights = (Date.parse(s.departure) - Date.parse(s.arrival)) / 86400000;
-    const cancel = 'Cancel free until ' + date(shift(s.arrival, -2), false);
+    const deadline = cancellationDeadline(s.arrival);
+    const cutoff = new Date(deadline).toLocaleString('en-GB', {
+        timeZone: 'Asia/Tokyo', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+    });
+    const cancel = (Date.now() > deadline ? 'Free cancellation ended ' : 'Cancel free until ') + cutoff + ' JST';
     const price = base(s.room) * s.quantity;
     const rates = [
-        { name: 'Room only', note: 'Pay at the hotel · ' + cancel, price },
-        { name: 'Breakfast included', note: 'Breakfast for all guests · ' + cancel, price: price + 2000 * s.guests },
-        { name: 'Advance purchase', note: 'Pay now · Non-refundable', price: price * .9 },
-    ];
+        { name: 'Room only', note: 'Pay at the hotel', condition: cancel, section: 'flexible', price },
+        { name: 'Breakfast included', note: 'Breakfast for all guests', condition: cancel, section: 'flexible', price: price + 2000 * s.guests },
+        { name: 'Advance purchase', note: 'Pay now', condition: 'Non-refundable', section: 'advance', price: price * .9 },
+    ] as const;
     const extras = [
         { name: 'Breakfast at Sumi', photo: breakfast, text: 'A Japanese breakfast each morning.', note: '¥2,000 per guest per morning', price: 2000 * s.guests * nights },
         { name: 'Tea ritual', photo: tea, text: 'Whisk matcha with your host.', note: '¥4,500 per guest · 45 min', price: 4500 * s.guests },

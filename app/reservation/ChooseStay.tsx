@@ -1,3 +1,4 @@
+import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
 import Image from 'next/image';
 import { useState } from 'react';
 import { BookingCalendar } from '@/components/sections/BookingCalendar';
@@ -60,11 +61,18 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
                 </fieldset>
                 <h2 className="my-6 font-serif text-4xl font-light lg:text-[3vw]">Choose your <em>rate.</em></h2>
                 <fieldset className="border-t border-stone" aria-label="Rate">
-                    {rates.map(({name, note, price}, rate) => <label key={name} className={row + ' min-h-[84px] text-sm lg:text-base'}>
-                        <input type="radio" name="rate" className="size-4 shrink-0" checked={s.rate === rate} onChange={() => update({rate})} />
-                        <span>{name}<small className="mt-1 block text-ash">{note}</small></span>
+                    {rates.map(({name, note, condition, section, price}, rate) => <div key={name} className={row + ' relative min-h-[84px] text-sm lg:text-base'}>
+                        <input type="radio" id={`rate-${rate}`} name="rate" className="size-4 shrink-0" checked={s.rate === rate} onChange={() => update({rate})} />
+                        <span>
+                            <label htmlFor={`rate-${rate}`} className="cursor-pointer after:absolute after:inset-0">{name}</label>
+                            <small className="mt-1 block text-ash">{note} ·{' '}
+                                <BookingPolicyButton section={section} className="relative underline underline-offset-4">
+                                    {condition}
+                                </BookingPolicyButton>
+                            </small>
+                        </span>
                         <span className="ml-auto shrink-0 text-xs lg:text-sm">{yen(price)} / night<small className="mt-1 block text-ash">{yen(price*nights)} total</small></span>
-                    </label>)}
+                    </div>)}
                 </fieldset>
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
                     <div><p className="text-sm text-ash">{count(nights,'night')}　·　Taxes and fees included</p>

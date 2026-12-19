@@ -1,5 +1,7 @@
 'use client';
 
+import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
+import { bookingPolicy } from '@/data/bookingPolicy';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -16,6 +18,7 @@ const groups = [
     },
     {
         title: 'Your visit',
+        showPolicy: true,
         mobileTitle: 'Plan your stay',
         links: [
             { label: 'Location & access', href: '/location' },
@@ -67,6 +70,9 @@ export function Footer() {
                                         )}
                                     </li>
                                 ))}
+                                {group.showPolicy && (
+                                    <li><BookingPolicyButton className="hover:text-gold">{bookingPolicy.link}</BookingPolicyButton></li>
+                                )}
                             </ul>
                         );
 

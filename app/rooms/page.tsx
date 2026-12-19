@@ -1,3 +1,6 @@
+import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
+import { bookingPolicy } from '@/data/bookingPolicy';
+import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import Image from 'next/image';
 import bedroom from '@/images/hero/bedroom-desktop.webp';
 import tea from '@/images/wellness/tea-rituals.webp';
@@ -20,12 +23,13 @@ const amenities = [
 ];
 
 const questions = [
+    [bookingPolicy.question, bookingPolicy.answer, true],
     ['When can I check in and out?', 'Please check your reservation confirmation for arrival and departure times.'],
     ['Which rooms have a private outdoor bath?', 'The Garden Suite and Nagi Residence each have a private outdoor bath.'],
     ['Can I request a particular room?', 'Please contact the hotel to discuss your room preferences.'],
     ['Is breakfast included in my stay?', 'Check the meal details in your reservation confirmation.'],
     ['Can I leave my luggage before check-in?', 'Please contact the hotel before arrival to confirm luggage storage.'],
-];
+] as const;
 
 export default function RoomsPage() {
     return (
@@ -98,12 +102,17 @@ export default function RoomsPage() {
                     <h2 className="mt-6 font-serif text-heading font-light">Before <br className="hidden lg:block" />your <em>stay.</em></h2>
                 </div>
                 <div className="border-t border-stone">
-                    {questions.map(([question, answer]) => (
+                    {questions.map(([question, answer, showPolicy]) => (
                         <details key={question} data-scroll-reveal="" className="group border-b border-stone">
                             <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 font-serif text-caption font-light [&::-webkit-details-marker]:hidden">
                                 {question}<span aria-hidden="true" className="font-sans text-xl group-open:rotate-45">+</span>
                             </summary>
                             <p className="pb-6 text-ash">{answer}</p>
+                            {showPolicy && (
+                                <BookingPolicyButton className="mb-6 inline-flex items-center gap-4 border-b pb-1 text-sm">
+                                    View full policy <ArrowUpRight className="size-4" />
+                                </BookingPolicyButton>
+                            )}
                         </details>
                     ))}
                 </div>

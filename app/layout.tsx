@@ -1,3 +1,4 @@
+import { BookingPolicyDialog } from '@/components/ui/BookingPolicyDialog';
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import './globals.css';
@@ -32,9 +33,11 @@ export default function RootLayout({
         <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
             <body id="top" className="bg-cream font-sans text-body text-ink antialiased">
                 <SmoothScroll />
-                <Header />
-                {children}
-                <Footer />
+                <BookingPolicyDialog>
+                    <Header />
+                    {children}
+                    <Footer />
+                </BookingPolicyDialog>
             </body>
         </html>
     );
