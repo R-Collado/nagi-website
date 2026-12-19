@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { getImageProps } from 'next/image';
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
@@ -105,10 +106,10 @@ export function Hero() {
                 </div>
 
                 <div className="hero-fade [--stagger:340ms] flex w-full flex-col items-center gap-4 lg:flex-row lg:justify-between">
-                    <a href="#booking" className="inline-flex items-center gap-6 border border-paper/80 px-6 py-3.5 text-sm lg:hidden">
+                    <Link href="/reservation" className="inline-flex items-center gap-6 border border-paper/80 px-6 py-3.5 text-sm lg:hidden">
                         Book a Stay
                         <ArrowUpRight className="size-4" />
-                    </a>
+                    </Link>
                     <a href="#hotel" className="hidden items-center gap-4 text-sm hover:text-gold lg:inline-flex">
                         <span aria-hidden="true" className="overflow-hidden text-2xl">
                             <span className="block motion-safe:animate-explore-arrow">↓</span>

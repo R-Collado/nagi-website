@@ -166,7 +166,7 @@ export function BookingForm() {
     return (
         <form
             aria-label="Stay dates and guests"
-            onSubmit={event => event.preventDefault()}
+            action="/reservation" method="get"
             className="grid grid-cols-3 items-end gap-x-3 gap-y-8 border-b border-paper/20 py-10 sm:gap-x-6 md:grid-cols-[repeat(3,minmax(0,1fr))_auto] md:py-12"
         >
             <DateField
@@ -184,7 +184,7 @@ export function BookingForm() {
                 onChange={setDeparture}
             />
             <GuestField />
-            <button disabled className="relative col-span-3 flex min-h-12 items-center justify-center bg-cream px-10 text-sm text-ink md:col-span-1 md:pr-12 md:pl-5">
+            <button type="submit" className="cursor-pointer relative col-span-3 flex min-h-12 items-center justify-center bg-cream px-10 text-sm text-ink md:col-span-1 md:pr-12 md:pl-5">
                 Check availability
                 <ArrowUpRight className="absolute right-4 size-4" />
             </button>

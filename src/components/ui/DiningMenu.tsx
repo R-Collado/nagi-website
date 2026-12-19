@@ -1,5 +1,6 @@
 'use client';
 
+import { openDialog } from '@/components/ui/openDialog';
 import { useRef } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 
@@ -27,7 +28,7 @@ export function DiningMenu({ venue }: { venue: keyof typeof menus }) {
         <>
             <button type="button" aria-haspopup="dialog" aria-label={`${menu.action} · ${menu.name}`}
                 onClick={() => {
-                    dialog.current?.showModal();
+                    openDialog(dialog.current);
                     dialog.current?.scrollTo(0, 0);
                 }}
                 className="relative inline-flex cursor-pointer items-center gap-4 border-b pb-1 text-sm whitespace-nowrap lg:text-base">

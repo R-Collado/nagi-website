@@ -9,7 +9,7 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
     const header = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        if (staticHeader) return;
+        if (staticHeader || path === '/reservation') return;
         const element = header.current!;
         let pivot = window.scrollY;
 
@@ -32,8 +32,9 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
         update();
         window.addEventListener('scroll', update, { passive: true });
         return () => window.removeEventListener('scroll', update);
-    }, [staticHeader]);
+    }, [staticHeader, path]);
 
+    if (path === '/reservation') return null;
     if (staticHeader) {
         return <header className="absolute inset-x-0 top-0 z-50 text-paper">{children}</header>;
     }

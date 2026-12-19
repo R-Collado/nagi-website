@@ -1,0 +1,51 @@
+import { rooms } from '@/data/rooms';
+import breakfast from '@/images/dining/sumi.webp';
+import tea from '@/images/wellness/tea-rituals.webp';
+import massage from '@/images/wellness/treatments.webp';
+
+export const yen = (amount: number) => '¥' + amount.toLocaleString('en-US');
+export const count = (n: number, unit: string) => n + ' ' + unit + (n === 1 ? '' : 's');
+export const date = (iso: string, year = true) => new Date(iso).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: year ? 'numeric' : undefined, timeZone: 'UTC',
+});
+export const shift = (iso: string, days: number) =>
+    new Date(Date.parse(iso) + days * 86400000).toISOString().slice(0, 10);
+
+export function initialStay(params = new URLSearchParams()) {
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+    const valid = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && s >= today && s < '9999' && Number.isFinite(Date.parse(s)) && shift(s, 0) === s;
+    const start = params.get('arrival') || '';
+    const end = params.get('departure') || '';
+    const arrival = valid(start) ? start : valid(end) && end > today ? shift(end, -1) : today < '2027-05-12' ? '2027-05-12' : today;
+    const guests = Number(params.get('guests'));
+    return {
+        today, arrival, departure: valid(end) && end > arrival ? end : shift(arrival, 2),
+        guests: [1,2,3,4].includes(guests) ? guests : 2, quantity: 1,
+        room: rooms.find(r => r.number === params.get('room')) ?? rooms[1],
+        rate: 0, extras: [] as string[],
+    };
+}
+
+export type Stay = ReturnType<typeof initialStay>;
+export const base = (room: Stay['room']) => [32000,42000,68000,112000][Number(room.number)-1];
+
+export function quote(s: Stay) {
+    const nights = (Date.parse(s.departure) - Date.parse(s.arrival)) / 86400000;
+    const cancel = 'Cancel free until ' + date(shift(s.arrival, -2), false);
+    const price = base(s.room) * s.quantity;
+    const rates = [
+        { name: 'Room only', note: 'Pay at the hotel · ' + cancel, price },
+        { name: 'Breakfast included', note: 'Breakfast for all guests · ' + cancel, price: price + 2000 * s.guests },
+        { name: 'Advance purchase', note: 'Pay now · Non-refundable', price: price * .9 },
+    ];
+    const extras = [
+        { name: 'Breakfast at Sumi', photo: breakfast, text: 'A Japanese breakfast each morning.', note: '¥2,000 per guest per morning', price: 2000 * s.guests * nights },
+        { name: 'Tea ritual', photo: tea, text: 'Whisk matcha with your host.', note: '¥4,500 per guest · 45 min', price: 4500 * s.guests },
+        { name: 'Japanese shiatsu', photo: massage, text: 'A 60-minute massage in your room.', note: '¥14,000 per session', price: 14000 },
+        { name: 'Late checkout', photo: rooms[0].photo, text: 'Keep your room until 2 pm.', note: '¥6,000 per room · On request', price: 6000 * s.quantity },
+    ].filter((_, i) => i !== 0 || s.rate !== 1);
+    const selected = extras.filter(item => s.extras.includes(item.name));
+    const rate = rates[s.rate];
+    const subtotal = rate.price * nights;
+    return { rates, rate, nights, cancel, extras, selected, subtotal, total: selected.reduce((sum, item) => sum + item.price, subtotal) };
+}

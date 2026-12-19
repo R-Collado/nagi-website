@@ -1,5 +1,6 @@
 'use client';
 
+import { openDialog } from '@/components/ui/openDialog';
 import { useRef } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 
@@ -9,7 +10,7 @@ export function TaxiCard({ className }: { className: string }) {
     return (
         <>
             <button type="button" aria-haspopup="dialog" className={`${className} cursor-pointer`}
-                onClick={() => dialog.current?.showModal()}>
+                onClick={() => openDialog(dialog.current)}>
                 Taxi card <ArrowUpRight className="size-4" />
             </button>
             <dialog ref={dialog} aria-labelledby="taxi-title" data-lenis-prevent

@@ -27,13 +27,14 @@ const groups = [
         links: [
             { label: 'stay@nagi.example' },
             { label: 'Instagram' },
-            { label: 'Reservations', href: '/#booking' },
+            { label: 'Reservations', href: '/reservation' },
         ],
     },
 ];
 
 export function Footer() {
     const path = usePathname();
+    if (path === '/reservation') return null;
     if (path === '/dining' || path === '/wellness' || path === '/location') {
         return (
             <footer className="flex bg-night px-[5%] text-paper items-center justify-between gap-6 border-t border-stone/25 py-12 text-sm">

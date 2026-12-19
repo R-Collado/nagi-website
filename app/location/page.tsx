@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { TaxiCard } from '@/components/ui/TaxiCard';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
@@ -75,7 +76,7 @@ export default function LocationPage() {
                 <h2 className="font-serif text-[clamp(2rem,4.9vw,5rem)] leading-tight font-light">
                     At the end of the day, <em className="block">come home.</em>
                 </h2>
-                <button disabled className={action}>Book a stay <ArrowUpRight className="size-4" /></button>
+                <Link href="/reservation" className={action}>Book a stay <ArrowUpRight className="size-4" /></Link>
             </section>
         </main>
     );

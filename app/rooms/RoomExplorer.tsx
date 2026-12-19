@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 import { rooms } from '@/data/rooms';
@@ -116,9 +117,9 @@ export function RoomExplorer() {
                     </div>
                 </div>
                 <div className="mt-9 flex items-center justify-between">
-                    <button type="button" disabled className="flex items-center gap-2 border-b pb-1">
+                    <Link href={`/reservation?room=${room.number}`} className="flex items-center gap-2 border-b pb-1">
                         Book room <ArrowUpRight className="size-4" />
-                    </button>
+                    </Link>
                     <a href="#compare">Compare rooms　↓</a>
                 </div>
             </div>

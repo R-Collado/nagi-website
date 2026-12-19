@@ -1,5 +1,6 @@
 'use client';
 
+import { openDialog } from '@/components/ui/openDialog';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
@@ -19,7 +20,7 @@ export function Rooms() {
 
     function openPreview(mode: typeof preview) {
         setPreview(mode);
-        dialog.current?.showModal();
+        openDialog(dialog.current);
         dialog.current?.scrollTo(0, 0);
     }
 

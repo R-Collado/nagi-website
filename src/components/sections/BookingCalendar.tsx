@@ -1,3 +1,4 @@
+import { openDialog } from '@/components/ui/openDialog';
 import { useEffect, useRef, useState } from 'react';
 
 const monthTitle = new Intl.DateTimeFormat('en-GB', {
@@ -23,6 +24,7 @@ type CalendarProps = {
 
 export function BookingCalendar({ label, value, min, today, onSelect, onClose }: CalendarProps) {
     const dialog = useRef<HTMLDialogElement>(null);
+    const navigating = useRef(false);
     const [cursor, setCursor] = useState(value >= min ? value : min);
     const current = new Date(cursor);
     const year = current.getUTCFullYear();
@@ -32,15 +34,18 @@ export function BookingCalendar({ label, value, min, today, onSelect, onClose }:
     const offset = (first.getUTCDay() + 6) % 7;
 
     useEffect(() => {
-        dialog.current?.showModal();
+        openDialog(dialog.current);
     }, []);
 
     useEffect(() => {
+        if (!navigating.current) return;
+        navigating.current = false;
         dialog.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
     }, [cursor]);
 
     function moveTo(date: Date) {
         const next = iso(date);
+        if (next < min) navigating.current = false;
         setCursor(next < min ? min : next);
     }
 
@@ -74,6 +79,7 @@ export function BookingCalendar({ label, value, min, today, onSelect, onClose }:
                     const step = steps[event.key];
                     if (!step || event.altKey || event.metaKey) return;
                     event.preventDefault();
+                    navigating.current = true;
                     moveTo(new Date(Date.UTC(year, month, current.getUTCDate() + step)));
                 }}>
                     {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(day => (
