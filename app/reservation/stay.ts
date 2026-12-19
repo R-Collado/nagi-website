@@ -17,7 +17,7 @@ export function initialStay(params = new URLSearchParams()) {
     const valid = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && s >= today && s < '9999' && Number.isFinite(Date.parse(s)) && shift(s, 0) === s;
     const start = params.get('arrival') || '';
     const end = params.get('departure') || '';
-    const arrival = valid(start) ? start : valid(end) && end > today ? shift(end, -1) : today < '2027-05-12' ? '2027-05-12' : today;
+    const arrival = valid(start) ? start : today;
     const guests = Number(params.get('guests'));
     return {
         today, arrival, departure: valid(end) && end > arrival ? end : shift(arrival, 2),
