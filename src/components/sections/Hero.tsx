@@ -24,7 +24,7 @@ const slides = [
         width: 1536,
         height: 1024,
     });
-    return { label, mobile, desktop: desktop.srcSet };
+    return { label, mobile, desktop: desktop.srcSet ?? desktop.src };
 });
 
 function numberLabel(value: number) {
