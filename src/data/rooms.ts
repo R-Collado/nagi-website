@@ -68,5 +68,12 @@ const inventory = [
 
 export const rooms = inventory.map(room => ({
     ...room,
+    // Temporary detail crops until each room has a full photo set.
+    gallery: [
+        { photo: room.photo, caption: 'The room', scale: 1, origin: 'center' },
+        { photo: room.photo, caption: 'Detail I', scale: 1.45, origin: 'left center' },
+        { photo: room.photo, caption: 'Detail II', scale: 1.5, origin: 'right center' },
+        { photo: room.photo, caption: 'Detail III', scale: 1.35, origin: 'center bottom' },
+    ],
     details: `${room.area} m²   ·   ${room.guests} guests   ·   ${room.bedding}`,
 }));
