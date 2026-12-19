@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
-import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import gallery from '@/images/hotel/gallery.webp';
 import lobby from '@/images/hotel/lobby.webp';
 
@@ -8,15 +7,15 @@ export function Hotel() {
     return (
         <section id="hotel" aria-labelledby="hotel-title" className="bg-cream py-14 lg:py-[8vw]">
             <div className="mx-auto grid max-w-300 gap-y-9 px-5 text-center sm:px-12 lg:w-[87%] lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6 lg:px-0 lg:text-left xl:w-4/5">
-                <ScrollReveal className="lg:self-end">
+                <div data-scroll-reveal="" className="lg:self-end">
                     <p className="text-eyebrow uppercase text-ash">The hotel</p>
                     <h2 id="hotel-title" className="mt-5 font-serif text-heading font-light">
                         Built around a<br />
                         single <em>maple.</em>
                     </h2>
-                </ScrollReveal>
+                </div>
 
-                <ScrollReveal className="grid grid-cols-2 gap-3 sm:gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
+                <div data-scroll-reveal="" className="grid grid-cols-2 gap-3 sm:gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
                     <Image
                         src={gallery}
                         alt="Sunlit wooden corridor overlooking the courtyard pond"
@@ -29,10 +28,10 @@ export function Hotel() {
                         sizes="45vw"
                         className="mt-9 aspect-[2/3] w-full object-cover sm:aspect-[4/5] lg:hidden"
                     />
-                </ScrollReveal>
+                </div>
 
                 <div className="lg:self-start">
-                    <ScrollReveal>
+                    <div data-scroll-reveal="">
                         <p className="mx-auto max-w-[32ch] text-ash sm:max-w-[58ch] lg:hidden">
                             A morning walk along the water. A seat by the maple at dusk.
                             The same courtyard connects all 32 rooms.
@@ -42,8 +41,8 @@ export function Hotel() {
                             the morning light move across the water, or take a seat by
                             the maple at dusk.
                         </p>
-                    </ScrollReveal>
-                    <ScrollReveal className="mt-7 lg:mt-12">
+                    </div>
+                    <div data-scroll-reveal="" className="mt-7 lg:mt-12">
                         <a
                             href="#rooms"
                             className="inline-flex items-center gap-4 border-b pb-1 text-sm transition-colors hover:text-taupe"
@@ -51,7 +50,7 @@ export function Hotel() {
                             Explore the rooms
                             <ArrowUpRight className="size-4" />
                         </a>
-                    </ScrollReveal>
+                    </div>
                 </div>
             </div>
         </section>

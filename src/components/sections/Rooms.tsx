@@ -58,7 +58,7 @@ export function Rooms() {
     return (
         <section id="rooms" aria-labelledby="rooms-title" className="bg-sand py-14 lg:bg-cream lg:pt-12 lg:pb-24">
             <div className="mx-auto max-w-300 px-5 sm:px-12 lg:w-[87%] lg:px-0 xl:w-4/5">
-                <div className="flex items-end justify-center lg:justify-between">
+                <div data-scroll-reveal="" className="flex items-end justify-center lg:justify-between">
                     <div className="text-center lg:text-left">
                         <p className="text-eyebrow uppercase text-ash">Stay</p>
                         <h2 id="rooms-title" className="mt-4 font-serif text-heading font-light">
@@ -74,6 +74,7 @@ export function Rooms() {
                     <div className="grid border-t border-stone/60 md:grid-cols-2 md:gap-x-6 md:gap-y-9 md:border-t-0 md:border-b md:pb-9">
                         {rooms.map((item, index) => (
                             <button
+                                data-scroll-reveal=""
                                 key={item.number}
                                 className="grid cursor-pointer grid-cols-[32%_1fr] items-center gap-4 border-b border-stone/60 py-4 text-left md:block md:border-0 md:py-0"
                                 onClick={() => {
@@ -91,13 +92,13 @@ export function Rooms() {
                             </button>
                         ))}
                     </div>
-                    <button onClick={() => openPreview('plan')} className="mx-auto mt-9 flex cursor-pointer items-center gap-8 border px-6 py-3.5 text-sm">
+                    <button data-scroll-reveal="" onClick={() => openPreview('plan')} className="mx-auto mt-9 flex cursor-pointer items-center gap-8 border px-6 py-3.5 text-sm">
                         Inside NAGI <ArrowUpRight className="size-4" />
                     </button>
                 </div>
 
                 <div className="hidden lg:block">
-                    <div className="my-12 flex gap-16">
+                    <div data-scroll-reveal="" className="my-12 flex gap-16">
                         {['Photos', 'Inside NAGI'].map((label, index) => (
                             <button
                                 key={label}
@@ -110,7 +111,7 @@ export function Rooms() {
                         ))}
                     </div>
                     <div className="grid grid-cols-[52%_1fr] gap-x-[5%]">
-                        <div className="-ml-[14%] self-center xl:-ml-[17%]">
+                        <div data-scroll-reveal="" className="-ml-[14%] self-center xl:-ml-[17%]">
                             <div key={showPlan ? 'plan' : 'photos'} className="room-reveal">
                                 {showPlan ? plan : (
                                     <div className="grid isolate">
@@ -130,7 +131,7 @@ export function Rooms() {
                         </div>
                         <div className="flex flex-col border-t border-stone/70">
                             {rooms.map((item, index) => (
-                                <div key={item.number} className="flex flex-1 flex-col justify-center border-b border-stone/70">
+                                <div data-scroll-reveal="" key={item.number} className="flex flex-1 flex-col justify-center border-b border-stone/70">
                                     <button
                                         aria-expanded={selected === index}
                                         aria-controls={`room-${item.number}`}

@@ -31,7 +31,7 @@ const experiences = [
 export function Wellness() {
     return (
         <section id="wellness" aria-labelledby="wellness-title" className="bg-night px-5 py-14 text-paper sm:px-12 lg:px-9 lg:pb-24">
-            <div className="text-center">
+            <div data-scroll-reveal="" className="text-center">
                 <span aria-hidden="true" className="text-3xl text-gold">凪</span>
                 <h2 id="wellness-title" className="mt-4 font-serif text-heading font-light">
                     Where time <em className="block sm:inline">slows down.</em>
@@ -39,13 +39,13 @@ export function Wellness() {
             </div>
 
             <div className="mx-auto mt-5 grid max-w-330 gap-4 sm:grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-[1.33fr_1.17fr_1fr] lg:grid-rows-[auto_1fr_auto] lg:gap-x-9">
-                <div className="mx-auto mb-6 max-w-[36ch] text-center text-paper/85 sm:col-span-2 sm:row-start-1 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mx-0 lg:mb-0 lg:max-w-[28ch] lg:text-left">
+                <div data-scroll-reveal="" className="mx-auto mb-6 max-w-[36ch] text-center text-paper/85 sm:col-span-2 sm:row-start-1 lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mx-0 lg:mb-0 lg:max-w-[28ch] lg:text-left">
                     <p>In Japanese, <em>nagi</em> describes the stillness of the sea when the wind falls away.</p>
                     <p className="mt-5 hidden lg:block">A private bath, a cup of tea, a moment entirely your own.</p>
                 </div>
 
                 {experiences.map(({ title, photo, alt, layout, crop }) => (
-                    <figure key={title} className={`relative flex flex-col ${layout}`}>
+                    <figure data-scroll-reveal="" key={title} className={`relative flex flex-col ${layout}`}>
                         <Image
                             src={photo}
                             alt={alt}
@@ -59,7 +59,7 @@ export function Wellness() {
                     </figure>
                 ))}
 
-                <button disabled className="mt-6 inline-flex items-center gap-4 justify-self-center border-b pb-1 text-sm sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-end lg:justify-self-start">
+                <button data-scroll-reveal="" disabled className="mt-6 inline-flex items-center gap-4 justify-self-center border-b pb-1 text-sm sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-3 lg:mt-0 lg:self-end lg:justify-self-start">
                     Explore wellness <ArrowUpRight className="size-4" />
                 </button>
             </div>

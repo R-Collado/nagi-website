@@ -10,14 +10,17 @@ export function Dining() {
 
     return (
         <section id="dining" aria-labelledby="dining-title" className="bg-cream py-14 text-center lg:pb-0">
-            <p className="text-eyebrow uppercase text-ash">Dining &amp; Bar</p>
-            <h2 id="dining-title" className="mt-5 mb-10 font-serif text-heading font-light lg:mb-14">
-                A taste of <em>NAGI.</em>
-            </h2>
+            <div data-scroll-reveal="">
+                <p className="text-eyebrow uppercase text-ash">Dining &amp; Bar</p>
+                <h2 id="dining-title" className="mt-5 mb-10 font-serif text-heading font-light lg:mb-14">
+                    A taste of <em>NAGI.</em>
+                </h2>
+            </div>
 
             <div className="relative grid gap-x-6 gap-y-12 px-5 sm:grid-cols-2 sm:px-12 lg:block lg:bg-night lg:px-0 lg:text-left lg:text-paper">
                 {venues.map((venue, index) => (
                     <article
+                        data-scroll-reveal=""
                         key={venue.name}
                         className={index === active ? 'relative isolate' : 'relative isolate lg:hidden'}
                     >
@@ -44,6 +47,7 @@ export function Dining() {
                 ))}
 
                 <div
+                    data-scroll-reveal=""
                     role="group"
                     aria-label="Choose a dining venue"
                     className="absolute inset-x-0 bottom-12 mx-auto hidden w-[87%] max-w-300 justify-end gap-6 lg:flex xl:w-4/5"

@@ -32,7 +32,7 @@ const groups = [
 export function Footer() {
     return (
         <footer className="bg-night text-sm text-paper">
-            <div className="mx-auto max-w-300 px-5 sm:px-12 lg:w-[87%] lg:px-0 xl:w-4/5">
+            <div data-scroll-reveal="" className="mx-auto max-w-300 px-5 sm:px-12 lg:w-[87%] lg:px-0 xl:w-4/5">
                 <nav aria-label="Footer" className="border-b border-paper/20 pt-14 md:grid md:grid-cols-[1.25fr_1fr_1fr_1fr] md:gap-4 md:pb-16">
                     <div className="pb-12 text-center md:pb-0 md:text-left">
                         <Logo />

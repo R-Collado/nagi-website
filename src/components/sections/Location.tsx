@@ -10,7 +10,7 @@ export function Location() {
         <section id="location" aria-labelledby="location-title" className="bg-cream py-14 lg:py-[8vw]">
             <div className="mx-auto grid max-w-300 gap-y-8 px-5 text-center sm:px-12 lg:w-[87%] lg:grid-cols-[1.17fr_1fr] lg:gap-x-[9%] lg:px-0 lg:text-left xl:w-4/5">
                 <div className="flex flex-col justify-between gap-8">
-                    <div>
+                    <div data-scroll-reveal="">
                         <p className="text-eyebrow uppercase text-ash">Location &amp; Access</p>
                         <h2 id="location-title" className="mt-5 font-serif text-heading font-light">
                             A different side{' '}
@@ -19,20 +19,21 @@ export function Location() {
                     </div>
 
                     <Image
+                        data-scroll-reveal=""
                         src={map}
                         alt="Illustrated map showing NAGI southeast of Kitahama Station, south of the Tosabori River"
                         sizes="(min-width: 1500px) 590px, (min-width: 1024px) 43vw, 95vw"
                         className="w-full"
                     />
 
-                    <div>
+                    <div data-scroll-reveal="">
                         <p className="mb-4 hidden text-eyebrow uppercase text-ash lg:block">By train</p>
                         <h3 className="font-serif text-title font-light">Kitahama Station</h3>
                         <p className="mt-3 text-sm text-ash">Sakaisuji Line　·　Keihan Main Line</p>
                     </div>
                 </div>
 
-                <div className="relative hidden lg:block lg:aspect-[3/4] lg:w-full lg:self-stretch">
+                <div data-scroll-reveal="" className="relative hidden lg:block lg:aspect-[3/4] lg:w-full lg:self-stretch">
                     <Image
                         src={entrance}
                         alt="A bicycle beside the wooden entrance on a tree-lined street in Kitahama"
@@ -42,7 +43,7 @@ export function Location() {
                     />
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-x-6 gap-y-4 sm:gap-x-20 lg:col-span-2 lg:grid lg:grid-cols-subgrid lg:justify-items-start lg:gap-x-[9%]">
+                <div data-scroll-reveal="" className="flex flex-wrap justify-center gap-x-6 gap-y-4 sm:gap-x-20 lg:col-span-2 lg:grid lg:grid-cols-subgrid lg:justify-items-start lg:gap-x-[9%]">
                     <a
                         href="https://www.google.com/maps/dir/?api=1&destination=Kitahama+Station+Osaka+Japan"
                         aria-label="Get directions to Kitahama Station in Google Maps"

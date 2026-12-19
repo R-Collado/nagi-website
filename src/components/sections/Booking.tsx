@@ -5,7 +5,7 @@ import { BookingForm } from '@/components/sections/BookingForm';
 export function Booking() {
     return (
         <section id="booking" aria-labelledby="booking-title" className="bg-night text-paper">
-            <div className="relative isolate grid min-h-80 place-items-center px-4 py-20 text-center lg:min-h-[36vw]">
+            <div data-scroll-reveal="" className="relative isolate grid min-h-80 place-items-center px-4 py-20 text-center lg:min-h-[36vw]">
                 <Image
                     src={courtyard}
                     alt=""
@@ -18,7 +18,7 @@ export function Booking() {
                     We look forward <em className="block">to welcoming you.</em>
                 </h2>
             </div>
-            <div className="mx-auto max-w-300 px-5 sm:px-12 lg:w-[87%] lg:px-0 xl:w-4/5">
+            <div data-scroll-reveal="" className="mx-auto max-w-300 px-5 sm:px-12 lg:w-[87%] lg:px-0 xl:w-4/5">
                 <BookingForm />
             </div>
         </section>
