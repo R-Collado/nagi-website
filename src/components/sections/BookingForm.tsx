@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BookingCalendar } from '@/components/sections/BookingCalendar';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 
@@ -70,6 +70,95 @@ function DateField({ label, value, arrival, onChange }: {
     );
 }
 
+function GuestField() {
+    const [guests, setGuests] = useState(2);
+    const [open, setOpen] = useState(false);
+    const field = useRef<HTMLDivElement>(null);
+    const trigger = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        if (!open) return;
+        function dismiss(event: PointerEvent) {
+            if (!field.current?.contains(event.target as Node)) setOpen(false);
+        }
+        document.addEventListener('pointerdown', dismiss);
+        return () => document.removeEventListener('pointerdown', dismiss);
+    }, [open]);
+
+    function close() {
+        setOpen(false);
+        trigger.current?.focus();
+    }
+
+    return (
+        <div
+            ref={field}
+            className="relative min-w-0"
+            onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+            }}
+            onKeyDown={event => {
+                if (open && event.key === 'Escape') close();
+            }}
+        >
+            <input type="hidden" name="guests" value={guests} />
+            <button
+                ref={trigger}
+                onMouseDown={event => event.preventDefault()}
+                type="button"
+                aria-expanded={open}
+                className={`${labelStyle} block w-full cursor-pointer text-left`}
+                onClick={() => setOpen(!open)}
+                onKeyDown={event => {
+                    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        setOpen(true);
+                    }
+                }}
+            >
+                Guests
+                <span className={fieldStyle}>
+                    {guests} {guests === 1 ? 'adult' : 'adults'}
+                    <span className={open ? 'rotate-180' : ''}><Chevron /></span>
+                </span>
+            </button>
+            {open && (
+                <div
+                    role="group"
+                    onMouseDown={event => event.preventDefault()}
+                    aria-label="Number of adults"
+                    className="absolute right-0 top-full z-10 mt-1 w-full min-w-32 border border-stone bg-cream text-sm text-ink"
+                    onKeyDown={event => {
+                        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+                        event.preventDefault();
+                        const options = Array.from(event.currentTarget.querySelectorAll('button'));
+                        const index = options.indexOf(event.target as HTMLButtonElement);
+                        const step = event.key === 'ArrowDown' ? 1 : -1;
+                        options[(index + step + options.length) % options.length].focus();
+                    }}
+                >
+                    {[1, 2, 3, 4].map(count => (
+                        <button
+                            key={count}
+                            type="button"
+                            autoFocus={guests === count}
+                            aria-pressed={guests === count}
+                            className="flex min-h-11 w-full cursor-pointer items-center justify-between px-3 hover:bg-sand focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold aria-pressed:bg-night aria-pressed:text-paper"
+                            onClick={() => {
+                                setGuests(count);
+                                close();
+                            }}
+                        >
+                            {count} {count === 1 ? 'adult' : 'adults'}
+                            {guests === count && <span aria-hidden="true" className="text-gold">✓</span>}
+                        </button>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
 export function BookingForm() {
     const [arrival, setArrival] = useState('');
     const [departure, setDeparture] = useState('');
@@ -94,17 +183,7 @@ export function BookingForm() {
                 arrival={arrival}
                 onChange={setDeparture}
             />
-            <label className={labelStyle}>
-                Guests
-                <span className={fieldStyle}>
-                    <select name="guests" defaultValue="2" className="absolute inset-0 w-full cursor-pointer appearance-none bg-night pr-4">
-                        {[1, 2, 3, 4].map(count => (
-                            <option key={count} value={count}>{count} {count === 1 ? 'adult' : 'adults'}</option>
-                        ))}
-                    </select>
-                    <span className="pointer-events-none absolute right-0"><Chevron /></span>
-                </span>
-            </label>
+            <GuestField />
             <button disabled className="relative col-span-3 flex min-h-12 items-center justify-center bg-cream px-10 text-sm text-ink md:col-span-1 md:pr-12 md:pl-5">
                 Check availability
                 <ArrowUpRight className="absolute right-4 size-4" />
