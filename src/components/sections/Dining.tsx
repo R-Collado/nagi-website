@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
+import { DiningMenu } from '@/components/ui/DiningMenu';
 import { venues } from '@/data/dining';
 
 export function Dining() {
@@ -36,12 +36,13 @@ export function Dining() {
                             <h3 className="font-serif text-heading font-light lg:mt-3">{venue.name}</h3>
                             <p className="mt-4 hidden lg:block">{venue.description}</p>
                             <p className="mt-3 flex flex-wrap justify-center gap-x-3 text-sm text-ash lg:text-paper">
-                                {venue.hours.map(hours => <span key={hours}>{hours}</span>)}
+                                {venue.hours.map(({ label, time }) => (
+                                    <span key={label}>{label !== 'Bar' && label + ' '}{time}</span>
+                                ))}
                             </p>
-                            <button disabled className="mt-6 inline-flex items-center gap-4 border-b pb-1 text-sm lg:mt-8">
-                                {venue.action}
-                                <ArrowUpRight className="size-4" />
-                            </button>
+                            <div className="mt-6 lg:mt-8">
+                                <DiningMenu venue={venue.id} />
+                            </div>
                         </div>
                     </article>
                 ))}
@@ -50,7 +51,7 @@ export function Dining() {
                     data-scroll-reveal=""
                     role="group"
                     aria-label="Choose a dining venue"
-                    className="absolute inset-x-0 bottom-12 mx-auto hidden w-[87%] max-w-300 justify-end gap-6 lg:flex xl:w-4/5"
+                    className="pointer-events-none absolute inset-x-0 bottom-12 mx-auto hidden w-[87%] max-w-300 justify-end gap-6 lg:flex xl:w-4/5"
                 >
                     {venues.map((venue, index) => (
                         <button
@@ -58,7 +59,7 @@ export function Dining() {
                             type="button"
                             aria-pressed={active === index}
                             onClick={() => setActive(index)}
-                            className="min-w-28 cursor-pointer border-b border-paper/40 py-2 text-left text-sm hover:border-paper aria-pressed:border-paper aria-pressed:shadow-[0_1px_currentColor]"
+                            className="pointer-events-auto min-w-28 cursor-pointer border-b border-paper/40 py-2 text-left text-sm hover:border-paper aria-pressed:border-paper aria-pressed:shadow-[0_1px_currentColor]"
                         >
                             {venue.name}　/　{venue.type}
                         </button>

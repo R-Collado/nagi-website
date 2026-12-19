@@ -1,3 +1,6 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Logo } from '@/components/layout/Logo';
 
@@ -6,7 +9,7 @@ const groups = [
         title: 'Explore',
         links: [
             { label: 'Rooms & suites', href: '/rooms' },
-            { label: 'Dining & bar', href: '/#dining' },
+            { label: 'Dining & bar', href: '/dining' },
             { label: 'Wellness', href: '/#wellness' },
         ],
     },
@@ -30,6 +33,17 @@ const groups = [
 ];
 
 export function Footer() {
+    if (usePathname() === '/dining') {
+        return (
+            <footer className="flex bg-night px-[5%] text-paper items-center justify-between gap-6 border-t border-stone/25 py-12 text-sm">
+                <Logo />
+                <span className="mr-auto hidden md:block">Kitahama, Osaka, Japan</span>
+                <span className="hidden md:block">Dining &amp; Bar</span>
+                <a href="#top" className="md:ml-[8%]">Back to top　↑</a>
+            </footer>
+        );
+    }
+
     return (
         <footer className="bg-night text-sm text-paper">
             <div data-scroll-reveal="" className="mx-auto max-w-300 px-5 sm:px-12 lg:w-[87%] lg:px-0 xl:w-4/5">
