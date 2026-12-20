@@ -5,7 +5,7 @@ import bath from '@/images/wellness/private-baths.webp';
 import tea from '@/images/wellness/tea-rituals.webp';
 import massage from '@/images/wellness/treatments.webp';
 import courtyard from '@/images/booking/courtyard.webp';
-import teaRoom from '@/images/dining/courtyard.webp';
+import teaRoom from '@/images/dining/sumi/01-dining-room.webp';
 
 export const metadata = {
     title: 'Wellness | NAGI Osaka',

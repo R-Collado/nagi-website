@@ -4,6 +4,7 @@ import { openDialog } from '@/components/ui/openDialog';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
+import { rememberRoom, useSelectedRoomIndex } from '@/data/roomSelection';
 import { rooms } from '@/data/rooms';
 import { RoomPlan } from '@/components/ui/RoomPlan';
 import Link from 'next/link';
@@ -11,8 +12,24 @@ import Link from 'next/link';
 const linkStyle = 'inline-flex cursor-pointer items-center gap-4 border-b pb-1 text-sm hover:text-taupe';
 const titleStyle = 'font-serif text-title font-light';
 
+function DiscoverRoom({ number, onNavigate }: { number: string; onNavigate?: () => void }) {
+    return (
+        <Link href={`/rooms?room=${number}#room-photos`} onNavigate={onNavigate} className={`${linkStyle} mt-6`}>
+            Discover room <ArrowUpRight className="size-4" />
+        </Link>
+    );
+}
+
 export function Rooms() {
-    const [selected, setSelected] = useState<number | null>(0);
+    const saved = useSelectedRoomIndex();
+    const [collapsed, setCollapsed] = useState(false);
+    const selected = collapsed ? null : saved;
+
+    function setSelected(index: number | null) {
+        setCollapsed(index === null);
+        rememberRoom(rooms[index ?? 0].number);
+    }
+
     const [showPlan, setShowPlan] = useState(false);
     const [preview, setPreview] = useState<'room' | 'plan'>('room');
     const dialog = useRef<HTMLDialogElement>(null);
@@ -122,9 +139,7 @@ export function Rooms() {
                                             <div className="pb-6 pl-10">
                                                 <p className="text-sm whitespace-pre-wrap text-ash">{item.details ?? item.view}</p>
                                                 {item.description && <p className="mt-5 max-w-[38ch]">{item.description}</p>}
-                                                <button className={`${linkStyle} mt-6`} onClick={() => openPreview('room')}>
-                                                    Discover room <ArrowUpRight className="size-4" />
-                                                </button>
+                                                <DiscoverRoom number={item.number} />
                                             </div>
                                         </div>
                                     </div>
@@ -146,6 +161,7 @@ export function Rooms() {
                         <h3 className={`${titleStyle} mt-4`}>{room.name}</h3>
                         <p className="mt-2 text-ash">{room.details ?? room.view}</p>
                         {room.description && <p className="mt-3">{room.description}</p>}
+                        <DiscoverRoom number={room.number} onNavigate={() => dialog.current?.close()} />
                     </article>
                 )}
             </dialog>

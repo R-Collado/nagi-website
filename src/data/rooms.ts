@@ -1,7 +1,20 @@
-import classic from '@/images/rooms/classic-room.webp';
-import courtyard from '@/images/rooms/courtyard-room.webp';
-import garden from '@/images/rooms/garden-suite.webp';
-import residence from '@/images/rooms/nagi-residence.webp';
+import classicBedroom from '@/images/rooms/classic-room/01-bedroom.webp';
+import classicBathroom from '@/images/rooms/classic-room/02-bathroom.webp';
+import classicSeating from '@/images/rooms/classic-room/03-seating.webp';
+import classicDetails from '@/images/rooms/classic-room/04-details.webp';
+import courtyardBedroom from '@/images/rooms/courtyard-room/01-bedroom.webp';
+import courtyardCourtyard from '@/images/rooms/courtyard-room/02-courtyard.webp';
+import courtyardBathroom from '@/images/rooms/courtyard-room/03-bathroom.webp';
+import courtyardDetails from '@/images/rooms/courtyard-room/04-details.webp';
+import gardenBedroom from '@/images/rooms/garden-suite/01-bedroom.webp';
+import gardenGarden from '@/images/rooms/garden-suite/02-garden.webp';
+import gardenOutdoorBath from '@/images/rooms/garden-suite/03-outdoor-bath.webp';
+import gardenLivingRoom from '@/images/rooms/garden-suite/04-living-room.webp';
+import residenceBedroom from '@/images/rooms/nagi-residence/01-bedroom.webp';
+import residenceLivingRoom from '@/images/rooms/nagi-residence/02-living-room.webp';
+import residenceTerrace from '@/images/rooms/nagi-residence/03-terrace.webp';
+import residenceOutdoorBath from '@/images/rooms/nagi-residence/04-outdoor-bath.webp';
+import residenceDetails from '@/images/rooms/nagi-residence/05-details.webp';
 import classicPlan from '@/images/plan/01-classic.webp';
 import courtyardPlan from '@/images/plan/02-courtyard.webp';
 import gardenPlan from '@/images/plan/03-garden.webp';
@@ -14,7 +27,12 @@ const inventory = [
         summary: 'A window seat above a quiet street.',
         name: 'Classic Room',
         view: 'Street view',
-        photo: classic,
+        gallery: [
+            { photo: classicBedroom, caption: 'Bedroom' },
+            { photo: classicBathroom, caption: 'Bathroom' },
+            { photo: classicSeating, caption: 'Window seat' },
+            { photo: classicDetails, caption: 'Bedside lighting' },
+        ],
         plan: classicPlan,
         marker: { left: '23%', top: '54%' },
         area: 24,
@@ -28,7 +46,12 @@ const inventory = [
         summary: 'A quiet seat by the maple courtyard.',
         name: 'Courtyard Room',
         view: 'Maple view',
-        photo: courtyard,
+        gallery: [
+            { photo: courtyardBedroom, caption: 'Bedroom' },
+            { photo: courtyardCourtyard, caption: 'Courtyard view' },
+            { photo: courtyardBathroom, caption: 'Bathroom' },
+            { photo: courtyardDetails, caption: 'Bed linens' },
+        ],
         plan: courtyardPlan,
         marker: { left: '67%', top: '38%' },
         area: 32,
@@ -42,7 +65,12 @@ const inventory = [
         summary: 'A private garden and a bath beneath the open sky.',
         name: 'Garden Suite',
         view: 'Private garden',
-        photo: garden,
+        gallery: [
+            { photo: gardenBedroom, caption: 'Bedroom' },
+            { photo: gardenGarden, caption: 'Private garden' },
+            { photo: gardenOutdoorBath, caption: 'Outdoor bath' },
+            { photo: gardenLivingRoom, caption: 'Living room' },
+        ],
         plan: gardenPlan,
         marker: { left: '62.7%', top: '62%' },
         area: 54,
@@ -56,7 +84,13 @@ const inventory = [
         summary: 'Two floors overlooking a private Japanese garden.',
         name: 'Nagi Residence',
         view: 'Duplex & terrace',
-        photo: residence,
+        gallery: [
+            { photo: residenceLivingRoom, caption: 'Living room' },
+            { photo: residenceBedroom, caption: 'Bedroom' },
+            { photo: residenceTerrace, caption: 'Terrace' },
+            { photo: residenceOutdoorBath, caption: 'Outdoor bath' },
+            { photo: residenceDetails, caption: 'Staircase' },
+        ],
         plan: residencePlan,
         marker: { left: '39.8%', top: '42%' },
         area: 96,
@@ -68,12 +102,6 @@ const inventory = [
 
 export const rooms = inventory.map(room => ({
     ...room,
-    // Temporary detail crops until each room has a full photo set.
-    gallery: [
-        { photo: room.photo, caption: 'The room', scale: 1, origin: 'center' },
-        { photo: room.photo, caption: 'Detail I', scale: 1.45, origin: 'left center' },
-        { photo: room.photo, caption: 'Detail II', scale: 1.5, origin: 'right center' },
-        { photo: room.photo, caption: 'Detail III', scale: 1.35, origin: 'center bottom' },
-    ],
+    photo: room.gallery[0].photo,
     details: `${room.area} m²   ·   ${room.guests} guests   ·   ${room.bedding}`,
 }));

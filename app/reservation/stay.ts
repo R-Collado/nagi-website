@@ -1,6 +1,6 @@
 import { cancellationDeadline } from '@/data/bookingPolicy';
 import { rooms } from '@/data/rooms';
-import breakfast from '@/images/dining/sumi.webp';
+import breakfast from '@/images/dining/sumi/02-sea-bass.webp';
 import tea from '@/images/wellness/tea-rituals.webp';
 import massage from '@/images/wellness/treatments.webp';
 
@@ -12,17 +12,19 @@ export const date = (iso: string, year = true) => new Date(iso).toLocaleDateStri
 export const shift = (iso: string, days: number) =>
     new Date(Date.parse(iso) + days * 86400000).toISOString().slice(0, 10);
 
-export function initialStay(params = new URLSearchParams()) {
+export function initialStay(params = new URLSearchParams(), defaultRoom = rooms[0]) {
     const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
     const valid = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && s >= today && s < '9999' && Number.isFinite(Date.parse(s)) && shift(s, 0) === s;
     const start = params.get('arrival') || '';
     const end = params.get('departure') || '';
     const arrival = valid(start) ? start : today;
-    const guests = Number(params.get('guests'));
+    const requestedGuests = Number(params.get('guests'));
+    const guests = [1,2,3,4].includes(requestedGuests) ? requestedGuests : 2;
+    const preferred = rooms.find(r => r.number === params.get('room')) ?? defaultRoom;
     return {
         today, arrival, departure: valid(end) && end > arrival ? end : shift(arrival, 2),
-        guests: [1,2,3,4].includes(guests) ? guests : 2, quantity: 1,
-        room: rooms.find(r => r.number === params.get('room')) ?? rooms[1],
+        guests, quantity: 1,
+        room: guests > preferred.guests ? rooms[3] : preferred,
         rate: 0, extras: [] as string[],
     };
 }

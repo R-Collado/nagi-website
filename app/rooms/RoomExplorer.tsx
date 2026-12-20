@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { rememberRoom, useSelectedRoomIndex } from '@/data/roomSelection';
 import { rooms } from '@/data/rooms';
 import { RoomPlan } from '@/components/ui/RoomPlan';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 
 export function RoomExplorer() {
-    const [selected, setSelected] = useState(1);
+    const selected = useSelectedRoomIndex();
     const [plan, setPlan] = useState(false);
     const [photoIndex, setPhotoIndex] = useState(0);
     const room = rooms[selected];
@@ -16,10 +17,16 @@ export function RoomExplorer() {
 
     const [previous, setPrevious] = useState<typeof slide | null>(null);
 
+    useEffect(() => {
+        const requested = new URLSearchParams(window.location.search).get('room');
+        const match = rooms.find(item => item.number === requested);
+        if (match) rememberRoom(match.number);
+    }, []);
+
     function select(index: number) {
         if (index === selected) return;
         setPrevious(!plan && window.matchMedia('(prefers-reduced-motion: no-preference)').matches ? slide : null);
-        setSelected(index);
+        rememberRoom(rooms[index].number);
         setPhotoIndex(0);
     }
 
@@ -44,7 +51,7 @@ export function RoomExplorer() {
                     </button>
                 ))}
             </div>
-            <div data-scroll-reveal="" className="flex min-w-0 flex-col lg:col-start-2 lg:row-span-3 lg:row-start-1">
+            <div id="room-photos" data-scroll-reveal="" className="flex min-w-0 scroll-mt-24 flex-col lg:col-start-2 lg:row-span-3 lg:row-start-1">
                 <div className="mb-5 flex items-center gap-4 text-sm sm:gap-8 sm:text-base">
                     {['Photography', 'Hotel plan'].map((label, index) => (
                         <button key={label} aria-pressed={plan === (index === 1)} onClick={() => { setPrevious(null); setPlan(index === 1); }}
@@ -61,7 +68,6 @@ export function RoomExplorer() {
                                     alt=""
                                     fill
                                     sizes="(min-width: 1024px) 54vw, 90vw"
-                                    style={{ transform: `scale(${previous.scale})`, transformOrigin: previous.origin }}
                                     className="object-cover"
                                 />
                             )}
@@ -77,8 +83,7 @@ export function RoomExplorer() {
                                     alt={`${room.name} — ${slide.caption}`}
                                     fill
                                     sizes="(min-width: 1024px) 54vw, 90vw"
-                                    style={{ transform: `scale(${slide.scale})`, transformOrigin: slide.origin }}
-                                    className="object-cover motion-safe:transition-[transform,transform-origin] motion-safe:duration-1000 motion-safe:ease-in-out"
+                                    className="object-cover"
                                 />
                             </div>
                         </div>

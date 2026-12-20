@@ -1,5 +1,5 @@
-import sumi from '@/images/dining/sumi.webp';
-import yu from '@/images/dining/yu.webp';
+import sumi from '@/images/dining/sumi/02-sea-bass.webp';
+import yu from '@/images/dining/yu/02-old-fashioned.webp';
 
 export const venues = [
     {

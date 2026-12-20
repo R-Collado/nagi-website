@@ -6,7 +6,9 @@ import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { rooms } from '@/data/rooms';
+import { rememberRoom, selectedRoomIndex } from '@/data/roomSelection';
 import { Logo } from '@/components/layout/Logo';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import courtyard from '@/images/booking/courtyard.webp';
@@ -79,7 +81,8 @@ function Details({ advance }: { advance: boolean }) {
 
 export function Reservation() {
     const params = useSearchParams();
-    const [s, setStay] = useState(() => initialStay(new URLSearchParams(params.toString())));
+    const [s, setStay] = useState(() => initialStay(new URLSearchParams(params.toString()), rooms[selectedRoomIndex()]));
+    useEffect(() => rememberRoom(s.room.number), [s.room.number]);
     const [step, setStep] = useState(0);
     const [guest, setGuest] = useState('');
     const { rate, extras } = quote(s);
