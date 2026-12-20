@@ -130,6 +130,10 @@ dialog, #mobile-menu {
     animation: hero-fallback 1s ease-out 2s backwards;
   }
 
+  body:has(#nagi-intro[open]) .hero-fade {
+    animation-play-state: paused;
+  }
+
   .site-header:has(:focus-visible, [aria-expanded="true"]) {
     animation: none;
     top: 0 !important;

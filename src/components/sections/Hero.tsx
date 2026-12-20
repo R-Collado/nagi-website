@@ -2,28 +2,28 @@
 
 import Link from 'next/link';
 import { getImageProps } from 'next/image';
-import { useRef, useState } from 'react';
+import courtyardDesktop from '@/images/hero/courtyard-desktop.webp';
+import courtyardMobile from '@/images/hero/courtyard-mobile.webp';
+import reception from '@/images/hotel/reception.webp';
+import lobby from '@/images/hotel/lobby.webp';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 
 const slides = [
-    { name: 'courtyard', label: 'Maple courtyard' },
-    { name: 'bedroom', label: 'Guest room' },
-    { name: 'bar', label: 'Bar' },
-].map(({ name, label }, index) => {
+    { photo: courtyardDesktop, portrait: courtyardMobile, label: 'Maple courtyard' },
+    { photo: reception, label: 'Reception' },
+    { photo: lobby, label: 'Lobby' },
+].map(({ photo, portrait, label }, index) => {
     const common = { alt: '', sizes: '100vw' };
     const { props: mobile } = getImageProps({
         ...common,
-        src: `/images/hero/${name}-mobile.webp`,
-        width: 473,
-        height: 1024,
+        src: portrait ?? photo,
         loading: 'eager',
         fetchPriority: index === 0 ? 'high' : 'low',
     });
     const { props: desktop } = getImageProps({
         ...common,
-        src: `/images/hero/${name}-desktop.webp`,
-        width: 1536,
-        height: 1024,
+        src: photo,
     });
     return { label, mobile, desktop: desktop.srcSet ?? desktop.src };
 });
@@ -36,6 +36,13 @@ export function Hero() {
     const [backgroundReady, setBackgroundReady] = useState(false);
     const [active, setActive] = useState(0);
     const start = useRef<{ x: number; y: number } | null>(null);
+
+    useEffect(() => {
+        if (!backgroundReady || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const timer = window.setTimeout(() => setActive((active + 1) % slides.length), 5000);
+        return () => window.clearTimeout(timer);
+    }, [active, backgroundReady]);
 
     function move(step: number) {
         setActive(current => (current + step + slides.length) % slides.length);

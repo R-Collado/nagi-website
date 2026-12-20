@@ -16,9 +16,11 @@ export function SmoothScroll() {
             lenis = new Lenis({
                 autoRaf: true,
                 anchors: true,
-                lerp: 0.1,
+                lerp: 0.075,
                 smoothWheel: true,
-                syncTouch: false,
+                smoothKeyboard: true,
+                syncTouch: true,
+                allowNestedScroll: true,
                 stopInertiaOnNavigate: true,
                 // Let overlays scroll independently of the page behind them.
                 prevent: node => node.tagName === 'DIALOG' || node.id === 'mobile-menu',
