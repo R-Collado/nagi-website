@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { languages, useLanguage } from '@/data/language';
+import { languages } from '@/i18n/catalog';
+import { useLanguage } from '@/data/language';
 
 type Props = { compact?: boolean; above?: boolean; alignLeft?: boolean };
 
 export function LanguageSelector({ compact, above, alignLeft }: Props) {
-    const { language, setLanguage } = useLanguage();
+    const { language, setLanguage, messages } = useLanguage();
     const [open, setOpen] = useState(false);
     const root = useRef<HTMLDivElement>(null);
     const trigger = useRef<HTMLButtonElement>(null);
@@ -38,14 +39,14 @@ export function LanguageSelector({ compact, above, alignLeft }: Props) {
                 }
             }}>
             <button type="button" ref={trigger} aria-expanded={open} aria-controls={id}
-                aria-label={`Language, ${languages[language]}`} onClick={() => setOpen(!open)}
+                aria-label={`${messages.language}, ${languages[language]}`} onClick={() => setOpen(!open)}
                 className="flex min-h-10 cursor-pointer items-center gap-2 hover:text-gold focus-visible:outline-gold">
                 {compact ? language.toUpperCase() : languages[language]}
                 <svg aria-hidden="true" viewBox="0 0 14 14" className={open ? 'size-3 rotate-180' : 'size-3'}>
                     <path d="M1 2l6 10 6-10" fill="none" stroke="currentColor" />
                 </svg>
             </button>
-            <div id={id} hidden={!open} role="group" aria-label="Language"
+            <div id={id} hidden={!open} role="group" aria-label={messages.language}
                 className={`absolute z-50 w-40 border border-stone/60 bg-cream p-1 text-sm text-ink shadow-lg ${above ? 'bottom-full mb-2' : 'top-full mt-2'} ${alignLeft ? 'left-0' : 'right-0'}`}>
                 {Object.entries(languages).map(([code, label]) => (
                     <button key={code} type="button" lang={code} aria-pressed={language === code}

@@ -1,6 +1,6 @@
 'use client';
 
-import { openDialog } from '@/components/ui/openDialog';
+import { closeDialog, openDialog } from '@/components/ui/openDialog';
 import { useRef } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 
@@ -15,11 +15,11 @@ export function TaxiCard({ className }: { className: string }) {
             </button>
             <dialog ref={dialog} aria-labelledby="taxi-title" data-lenis-prevent
                 onClick={event => {
-                    if (event.target === event.currentTarget) event.currentTarget.close();
+                    if (event.target === event.currentTarget) closeDialog(event.currentTarget);
                 }}
                 className="fixed m-auto max-h-[90dvh] w-[90vw] max-w-lg bg-cream p-0 text-center text-ink backdrop:bg-night/75">
                 <div className="relative px-6 py-10 sm:px-12 sm:py-12">
-                    <button type="button" aria-label="Close taxi card" onClick={() => dialog.current?.close()}
+                    <button type="button" aria-label="Close taxi card" onClick={() => closeDialog(dialog.current)}
                         className="absolute top-2 right-2 size-12 cursor-pointer text-3xl font-light">×</button>
                     <p className="text-eyebrow uppercase text-[#875f35]">Taxi card</p>
                     <h2 id="taxi-title" className="mt-4 font-serif text-5xl font-light sm:text-6xl">

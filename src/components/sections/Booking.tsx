@@ -1,3 +1,4 @@
+import { Message } from '@/i18n/Message';
 import Image from 'next/image';
 import courtyard from '@/images/booking/courtyard.webp';
 import { BookingForm } from '@/components/sections/BookingForm';
@@ -15,7 +16,7 @@ export function Booking() {
                 />
                 <div className="absolute inset-0 -z-10 bg-black/45" />
                 <h2 id="booking-title" className="font-serif text-heading font-light">
-                    We look forward <em className="block">to welcoming you.</em>
+                    <Message id="welcome" emphasisClass="block" />
                 </h2>
             </div>
             <div data-scroll-reveal="" className="mx-auto max-w-300 px-5 sm:px-12 lg:w-[87%] lg:px-0 xl:w-4/5">

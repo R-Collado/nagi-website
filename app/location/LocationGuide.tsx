@@ -3,8 +3,9 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import mapImage from '@/images/location/map.webp';
-import river from '@/images/location/riverside.webp';
-import street from '@/images/location/entrance.webp';
+import hall from '@/images/location/03-central-public-hall.webp';
+import lanes from '@/images/location/04-kitahama-lanes.webp';
+import park from '@/images/location/05-nakanoshima-park.webp';
 
 const origins = ['Kansai Airport', 'Itami Airport', 'Shin-Osaka Station', 'Osaka Station', 'Kitahama Station'];
 
@@ -30,14 +31,14 @@ export function Directions() {
             <div className="hidden self-start border-t border-black/20 md:block">
                 {origins.map(name => (
                     <button key={name} onClick={() => setOrigin(name)} aria-pressed={name === origin}
-                        className="flex min-h-16 w-full items-center justify-between border-b border-black/20 pr-2 text-ash aria-pressed:font-serif aria-pressed:text-2xl aria-pressed:italic">
+                        className="flex min-h-16 w-full cursor-pointer items-center justify-between border-b border-black/20 pr-2 text-ash aria-pressed:font-serif aria-pressed:text-2xl aria-pressed:italic">
                         {name}{name === origin && <span aria-hidden="true">→</span>}
                     </button>
                 ))}
             </div>
             <div className="relative md:hidden">
                 <select aria-label="Starting point" value={origin} onChange={event => setOrigin(event.target.value)}
-                    className="w-full appearance-none border-y border-black/20 bg-transparent py-5 text-lg">
+                    className="w-full cursor-pointer appearance-none border-y border-black/20 bg-transparent py-5 text-lg">
                     {origins.map(name => <option key={name} value={name}>From {name}</option>)}
                 </select>
                 <span aria-hidden="true" className="pointer-events-none absolute top-4 right-2 text-2xl">↓</span>
@@ -57,11 +58,11 @@ export function Directions() {
 }
 
 const places = [
-    { name: 'Central Public Hall', position: 'left-[25%] top-[32%]', image: river,
+    { name: 'Central Public Hall', position: 'left-[25%] top-[32%]', image: hall,
         description: 'For a view of the red brick façade framed by trees, pause on the opposite bank.' },
-    { name: 'Kitahama lanes', position: 'left-[53%] top-[79%]', image: street,
+    { name: 'Kitahama lanes', position: 'left-[53%] top-[79%]', image: lanes,
         description: 'Turn away from the river and follow the narrow streets past wooden doorways and small cafés.' },
-    { name: 'Nakanoshima Park', position: 'left-[82%] top-[26%]', image: river,
+    { name: 'Nakanoshima Park', position: 'left-[82%] top-[26%]', image: park,
         description: 'Follow the riverside path and find a bench beneath the trees.' },
 ];
 

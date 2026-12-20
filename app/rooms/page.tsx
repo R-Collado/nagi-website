@@ -1,11 +1,12 @@
+import { Message } from '@/i18n/Message';
 import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
 import { bookingPolicy } from '@/data/bookingPolicy';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import Image from 'next/image';
 import bedroom from '@/images/hero/bedroom-desktop.webp';
-import tea from '@/images/wellness/tea-rituals.webp';
+import tea from '@/images/wellness/04-matcha-and-wagashi.webp';
 import linen from '@/images/rooms/classic-room.webp';
-import bath from '@/images/wellness/private-baths.webp';
+import bath from '@/images/wellness/01-hero.webp';
 import { Booking } from '@/components/sections/Booking';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { rooms } from '@/data/rooms';
@@ -39,11 +40,11 @@ export default function RoomsPage() {
                 <Image src={bedroom} alt="" fill preload sizes="100vw" className="-z-20 object-cover object-[65%_54%]" />
                 <div className="absolute inset-0 -z-10 bg-linear-to-r from-black/70 to-black/20" />
                 <div className="mx-auto flex min-h-[max(28rem,39vw)] w-[89%] max-w-320 flex-col justify-end pb-12 pt-32">
-                    <p className="hero-fade text-eyebrow uppercase">Kitahama, Osaka</p>
-                    <h1 className="hero-fade mt-6 font-serif text-hero font-light [--stagger:160ms]">A slower <em>morning.</em></h1>
+                    <p className="hero-fade text-eyebrow uppercase"><Message id="kitahama" /></p>
+                    <h1 className="hero-fade mt-6 font-serif text-hero font-light [--stagger:160ms]"><Message id="roomsTitle" /></h1>
                     <a href="#rooms" className="hero-fade mt-[7vw] inline-flex items-center gap-5 self-start text-base [--stagger:340ms]">
                         <span className="overflow-hidden text-2xl" aria-hidden="true"><span className="block motion-safe:animate-explore-arrow">↓</span></span>
-                        Explore the rooms
+                        <Message id="exploreRooms" />
                     </a>
                 </div>
             </section>

@@ -1,15 +1,19 @@
+import { Message } from '@/i18n/Message';
+import { useLanguage } from '@/data/language';
 import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
 import Image from 'next/image';
 import { useState } from 'react';
 import { BookingCalendar } from '@/components/sections/BookingCalendar';
 import { rooms } from '@/data/rooms';
-import { base, count, date, quote, shift, yen, type Stay } from './stay';
+import { base, quote, shift, type Stay } from './stay';
 
 type Props = { stay: Stay; update: (patch: Partial<Stay>) => void; reset: () => void };
 
 export function ChooseStay({ stay: s, update, reset }: Props) {
+    const catalog = useLanguage();
+    const { messages: m, date, count, yen } = catalog;
     const [calendar, open] = useState<'arrival' | 'departure' | null>(null);
-    const { nights, rates, subtotal } = quote(s);
+    const { nights, rates, subtotal } = quote(s, catalog);
     const fits = (room: Stay['room']) => room.guests * s.quantity >= s.guests;
     const field = 'flex flex-col gap-2 text-base lg:border-r lg:border-stone lg:pr-8 lg:text-xl';
     const row = 'flex cursor-pointer items-center gap-3 border-b border-stone px-3 py-3 has-checked:bg-sand has-disabled:cursor-default has-disabled:text-ash';
@@ -17,19 +21,18 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
         <div className="grid grid-cols-2 items-center gap-6 bg-sand px-[4%] py-6 lg:grid-cols-[repeat(4,1fr)_auto] lg:gap-9">
             {(['arrival','departure'] as const).map(key =>
                 <button key={key} type="button" className={field} onClick={() => open(key)} aria-haspopup="dialog">
-                    <span className="text-eyebrow uppercase text-ash">{key === 'arrival' ? 'Check-in' : 'Check-out'}</span>
+                    <span className="text-eyebrow uppercase text-ash">{key === 'arrival' ? m.checkIn : m.checkOut}</span>
                     <span className="flex w-full justify-between">{date(s[key])}<span aria-hidden>⌄</span></span>
                 </button>
             )}
-            {calendar && <BookingCalendar label={calendar} today={s.today} value={s[calendar]}
+            {calendar && <BookingCalendar field={calendar} today={s.today} value={s[calendar]}
                 min={calendar === 'arrival' ? s.today : shift(s.arrival, 1)} onClose={() => open(null)}
                 onSelect={value => {
                     update(calendar === 'arrival' ? { arrival: value, departure: value >= s.departure ? shift(value, 1) : s.departure } : { departure: value });
-                    open(null);
                 }} />}
             {(['guests','quantity'] as const).map(key =>
                 <label key={key} className={field}>
-                    <span className="text-eyebrow uppercase text-ash">{key === 'guests' ? 'Guests' : 'Rooms'}</span>
+                    <span className="text-eyebrow uppercase text-ash">{key === 'guests' ? m.guests : m.rooms}</span>
                     <select value={s[key]} onChange={event => {
                         const guests = key === 'guests' ? +event.target.value : s.guests;
                         const quantity = Math.min(guests, key === 'quantity' ? +event.target.value : s.quantity);
@@ -40,7 +43,7 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
                     </select>
                 </label>
             )}
-            <button type="button" className="justify-self-start border-b text-sm lg:mx-8" onClick={reset}>Reset stay</button>
+            <button type="button" className="justify-self-start border-b text-sm lg:mx-8" onClick={reset}>{m.resetStay}</button>
         </div>
         <div className="grid lg:min-h-[calc(100svh-11.75rem)] lg:grid-cols-[45.5%_1fr]">
             <section className="relative isolate flex min-h-80 flex-col justify-end bg-night p-[7%] text-paper lg:pb-16">
@@ -51,7 +54,7 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
                 <p className="text-sm lg:text-base">{s.room.area} m²　 /　 {s.room.bedding}　 /　 Up to {s.room.guests} guests</p>
             </section>
             <section className="flex flex-col justify-center px-[6%] py-9 lg:px-[8%]">
-                <h1 className="mb-6 font-serif text-4xl font-light lg:text-[4vw]">Choose your <em>room.</em><span className="float-right mt-4 text-eyebrow font-sans">01　/　04</span></h1>
+                <h1 className="hero-fade mb-6 font-serif text-4xl font-light lg:text-[4vw]"><Message id="chooseRoom" /><span className="float-right mt-4 text-eyebrow font-sans">01　/　04</span></h1>
                 <fieldset className="border-t border-stone" aria-label="Room">
                     {rooms.map(room => <label key={room.number} className={row}>
                         <input type="radio" name="room" className="size-4 shrink-0" disabled={!fits(room)} checked={room === s.room} onChange={() => update({room})} />
@@ -59,7 +62,7 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
                         <span className="ml-auto text-right text-xs xl:text-sm">{fits(room) ? 'From ' + yen(base(room)*.9) + ' / night' : 'Max 2 per room'}</span>
                     </label>)}
                 </fieldset>
-                <h2 className="my-6 font-serif text-4xl font-light lg:text-[3vw]">Choose your <em>rate.</em></h2>
+                <h2 className="my-6 font-serif text-4xl font-light lg:text-[3vw]"><Message id="chooseRate" /></h2>
                 <fieldset className="border-t border-stone" aria-label="Rate">
                     {rates.map(({name, note, condition, section, price}, rate) => <div key={name} className={row + ' relative min-h-[84px] text-sm lg:text-base'}>
                         <input type="radio" id={`rate-${rate}`} name="rate" className="size-4 shrink-0" checked={s.rate === rate} onChange={() => update({rate})} />
@@ -75,9 +78,9 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
                     </div>)}
                 </fieldset>
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-                    <div><p className="text-sm text-ash">{count(nights,'night')}　·　Taxes and fees included</p>
+                    <div><p className="text-sm text-ash">{count(nights,'night')}　·　<Message id="taxes" /></p>
                         <p aria-live="polite" className="mt-2 font-serif text-4xl font-light">{yen(subtotal)}</p></div>
-                    <button className="primary lg:max-w-66">Continue to extras</button>
+                    <button className="primary lg:max-w-66">{m.continueExtras}</button>
                 </div>
             </section>
         </div>

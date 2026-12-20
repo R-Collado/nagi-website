@@ -1,11 +1,13 @@
 'use client';
 
+import { useLanguage } from '@/data/language';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { mainNav } from '@/data/navigation';
 
 export function MobileMenu() {
+    const { messages } = useLanguage();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     useEffect(() => {
@@ -39,7 +41,7 @@ export function MobileMenu() {
                 className="-ml-2 justify-self-start p-2 lg:hidden"
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu"
-                aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-label={isMenuOpen ? messages.closeMenu : messages.openMenu}
                 onClick={() => setIsMenuOpen((wasOpen) => !wasOpen)}
             >
                 <svg
@@ -63,7 +65,7 @@ export function MobileMenu() {
             {isMenuOpen && (
                 <nav
                     id="mobile-menu"
-                    aria-label="Mobile"
+                    aria-label={messages.mobileNavigation}
                     className="fixed inset-0 -z-10 flex flex-col bg-night px-5 pt-24 lg:hidden"
                 >
                     <ul className="flex flex-col">
@@ -76,7 +78,7 @@ export function MobileMenu() {
                                     href={navItem.href}
                                     className="block py-5 font-serif text-title font-light"
                                 >
-                                    {navItem.label}
+                                    {messages[navItem.label]}
                                 </Link>
                             </li>
                         ))}

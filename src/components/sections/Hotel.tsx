@@ -1,3 +1,4 @@
+import { Message } from '@/i18n/Message';
 import Image from 'next/image';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import gallery from '@/images/hotel/gallery.webp';
@@ -8,10 +9,9 @@ export function Hotel() {
         <section id="hotel" aria-labelledby="hotel-title" className="bg-cream py-14 lg:py-[8vw]">
             <div className="mx-auto grid max-w-300 gap-y-9 px-5 text-center sm:px-12 lg:w-[87%] lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6 lg:px-0 lg:text-left xl:w-4/5">
                 <div data-scroll-reveal="" className="lg:self-end">
-                    <p className="text-eyebrow uppercase text-ash">The hotel</p>
+                    <p className="text-eyebrow uppercase text-ash"><Message id="hotel" /></p>
                     <h2 id="hotel-title" className="mt-5 font-serif text-heading font-light">
-                        Built around a<br />
-                        single <em>maple.</em>
+                        <Message id="hotelTitle" />
                     </h2>
                 </div>
 
@@ -33,13 +33,10 @@ export function Hotel() {
                 <div className="lg:self-start">
                     <div data-scroll-reveal="">
                         <p className="mx-auto max-w-[32ch] text-ash sm:max-w-[58ch] lg:hidden">
-                            A morning walk along the water. A seat by the maple at dusk.
-                            The same courtyard connects all 32 rooms.
+                            <Message id="hotelShort" />
                         </p>
                         <p className="hidden max-w-[38ch] text-ash lg:block">
-                            NAGI is a 32-room hotel in Osaka. Come down early to watch
-                            the morning light move across the water, or take a seat by
-                            the maple at dusk.
+                            <Message id="hotelText" />
                         </p>
                     </div>
                     <div data-scroll-reveal="" className="mt-7 lg:mt-12">
@@ -47,7 +44,7 @@ export function Hotel() {
                             href="#rooms"
                             className="inline-flex items-center gap-4 border-b pb-1 text-sm transition-colors hover:text-taupe"
                         >
-                            Explore the rooms
+                            <Message id="exploreRooms" />
                             <ArrowUpRight className="size-4" />
                         </a>
                     </div>

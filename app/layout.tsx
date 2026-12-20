@@ -1,3 +1,5 @@
+import { defaultLanguage } from '@/i18n/catalog';
+import { DocumentLanguage } from '@/i18n/Message';
 import { readFileSync } from 'node:fs';
 import { BookingPolicyDialog } from '@/components/ui/BookingPolicyDialog';
 import type { Metadata } from 'next';
@@ -35,9 +37,10 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
+        <html lang={defaultLanguage} className={`${cormorant.variable} ${manrope.variable}`}>
             <body id="top" className="bg-cream font-sans text-body text-ink antialiased">
                 <IntroLoader wordmark={wordmark} />
+                <DocumentLanguage />
                 <SmoothScroll />
                 <BookingPolicyDialog>
                     <Header />

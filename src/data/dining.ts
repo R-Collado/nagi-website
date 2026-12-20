@@ -3,21 +3,21 @@ import yu from '@/images/dining/yu/02-old-fashioned.webp';
 
 export const venues = [
     {
-        id: 'sumi' as const,
+        id: 'sumi',
         name: 'Sumi',
-        type: 'Restaurant',
+        type: 'restaurant',
         photo: sumi,
         alt: 'A plated fish dish overlooking the courtyard pond',
-        description: 'Seasonal ingredients, the warmth of charcoal and a table by the courtyard. Discover the flavours of Japan at their simplest.',
-        hours: [{ label: 'Lunch', time: '11:30 – 14:30' }, { label: 'Dinner', time: '17:30 – 21:30' }],
+        description: 'sumiIntro',
+        hours: [{ label: 'lunch', time: '11:30 – 14:30' }, { label: 'dinner', time: '17:30 – 21:30' }],
     },
     {
-        id: 'yu' as const,
+        id: 'yu',
         name: 'Yū',
-        type: 'Bar',
+        type: 'bar',
         photo: yu,
         alt: 'An amber cocktail on the softly lit wooden bar',
-        description: 'Japanese whisky, seasonal cocktails and a quiet seat at the counter. Let the evening unfold at its own pace.',
-        hours: [{ label: 'Bar', time: '18:00 – 00:00' }],
+        description: 'yuIntro',
+        hours: [{ label: 'bar', time: '18:00 – 00:00' }],
     },
-];
+] as const;

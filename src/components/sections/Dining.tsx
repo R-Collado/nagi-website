@@ -1,19 +1,22 @@
 'use client';
 
+import { useLanguage } from '@/data/language';
+import { Message } from '@/i18n/Message';
 import Image from 'next/image';
 import { useState } from 'react';
 import { DiningMenu } from '@/components/ui/DiningMenu';
 import { venues } from '@/data/dining';
 
 export function Dining() {
+    const { messages } = useLanguage();
     const [active, setActive] = useState(0);
 
     return (
         <section id="dining" aria-labelledby="dining-title" className="bg-cream py-14 text-center lg:pb-0">
             <div data-scroll-reveal="">
-                <p className="text-eyebrow uppercase text-ash">Dining &amp; Bar</p>
+                <p className="text-eyebrow uppercase text-ash"><Message id="diningTitle" /></p>
                 <h2 id="dining-title" className="mt-5 mb-10 font-serif text-heading font-light lg:mb-14">
-                    A taste of <em>NAGI.</em>
+                    <Message id="diningHeading" />
                 </h2>
             </div>
 
@@ -32,12 +35,12 @@ export function Dining() {
                         />
                         <div className="absolute inset-0 -z-10 hidden bg-linear-to-t from-black/85 via-black/25 via-40% to-transparent lg:block" />
                         <div className="mx-auto mt-5 lg:mt-0 lg:flex lg:min-h-[max(32rem,50vw)] lg:w-[87%] lg:max-w-300 lg:flex-col lg:items-start lg:justify-end lg:pt-24 lg:pb-12 xl:w-4/5">
-                            <p className="hidden text-eyebrow uppercase lg:block">{venue.type}</p>
+                            <p className="hidden text-eyebrow uppercase lg:block">{messages[venue.type]}</p>
                             <h3 className="font-serif text-heading font-light lg:mt-3">{venue.name}</h3>
-                            <p className="mt-4 hidden lg:block">{venue.description}</p>
+                            <p className="mt-4 hidden lg:block">{messages[venue.description]}</p>
                             <p className="mt-3 flex flex-wrap justify-center gap-x-3 text-sm text-ash lg:text-paper">
                                 {venue.hours.map(({ label, time }) => (
-                                    <span key={label}>{label !== 'Bar' && label + ' '}{time}</span>
+                                    <span key={label}>{label !== 'bar' && messages[label] + ' '}{time}</span>
                                 ))}
                             </p>
                             <div className="mt-6 lg:mt-8">
@@ -61,7 +64,7 @@ export function Dining() {
                             onClick={() => setActive(index)}
                             className="pointer-events-auto min-w-28 cursor-pointer border-b border-paper/40 py-2 text-left text-sm hover:border-paper aria-pressed:border-paper aria-pressed:shadow-[0_1px_currentColor]"
                         >
-                            {venue.name}　/　{venue.type}
+                            {venue.name}　/　{messages[venue.type]}
                         </button>
                     ))}
                 </div>

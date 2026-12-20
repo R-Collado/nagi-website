@@ -1,5 +1,6 @@
 'use client';
 
+import { useLanguage } from '@/data/language';
 import { useEffect, useRef, useState } from 'react';
 import { BookingCalendar } from '@/components/sections/BookingCalendar';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
@@ -27,12 +28,13 @@ function Chevron() {
     );
 }
 
-function DateField({ label, value, arrival, onChange }: {
-    label: string;
+function DateField({ field, value, arrival, onChange }: {
+    field: 'arrival' | 'departure';
     value: string;
     arrival?: string;
     onChange: (date: string) => void;
 }) {
+    const { messages, locale } = useLanguage();
     const [today, setToday] = useState('');
     const min = arrival === undefined || !today
         ? today
@@ -40,7 +42,7 @@ function DateField({ label, value, arrival, onChange }: {
 
     return (
         <div className="min-w-0">
-            <input type="hidden" name={label.toLowerCase()} value={value} />
+            <input type="hidden" name={field} value={value} />
             <button
                 type="button"
                 aria-haspopup="dialog"
@@ -48,17 +50,17 @@ function DateField({ label, value, arrival, onChange }: {
                 onClick={() => setToday(osakaToday())}
                 className={`${labelStyle} block w-full cursor-pointer text-left`}
             >
-                {label}
+                {messages[field]}
                 <span className={fieldStyle}>
-                    {value ? new Date(value).toLocaleDateString('en-GB', {
+                    {value ? new Date(value).toLocaleDateString(locale, {
                         day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC',
-                    }) : 'Select date'}
+                    }) : messages.selectDate}
                     <Chevron />
                 </span>
             </button>
             {today && (
                 <BookingCalendar
-                    label={label}
+                    field={field}
                     value={value}
                     min={min}
                     today={today}
@@ -71,6 +73,7 @@ function DateField({ label, value, arrival, onChange }: {
 }
 
 function GuestField() {
+    const { messages, count: formatCount } = useLanguage();
     const [guests, setGuests] = useState(2);
     const [open, setOpen] = useState(false);
     const field = useRef<HTMLDivElement>(null);
@@ -116,9 +119,9 @@ function GuestField() {
                     }
                 }}
             >
-                Guests
+                {messages.guests}
                 <span className={fieldStyle}>
-                    {guests} {guests === 1 ? 'adult' : 'adults'}
+                    {formatCount(guests, 'adult')}
                     <span className={open ? 'rotate-180' : ''}><Chevron /></span>
                 </span>
             </button>
@@ -126,7 +129,7 @@ function GuestField() {
                 <div
                     role="group"
                     onMouseDown={event => event.preventDefault()}
-                    aria-label="Number of adults"
+                    aria-label={messages.adultsLabel}
                     className="absolute right-0 top-full z-10 mt-1 w-full min-w-32 border border-stone bg-cream text-sm text-ink"
                     onKeyDown={event => {
                         if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
@@ -149,7 +152,7 @@ function GuestField() {
                                 close();
                             }}
                         >
-                            {count} {count === 1 ? 'adult' : 'adults'}
+                            {formatCount(count, 'adult')}
                             {guests === count && <span aria-hidden="true" className="text-gold">✓</span>}
                         </button>
                     ))}
@@ -160,17 +163,18 @@ function GuestField() {
 }
 
 export function BookingForm() {
+    const { messages } = useLanguage();
     const [arrival, setArrival] = useState('');
     const [departure, setDeparture] = useState('');
 
     return (
         <form
-            aria-label="Stay dates and guests"
+            aria-label={messages.stayForm}
             action="/reservation" method="get"
             className="grid grid-cols-3 items-end gap-x-3 gap-y-8 border-b border-paper/20 py-10 sm:gap-x-6 md:grid-cols-[repeat(3,minmax(0,1fr))_auto] md:py-12"
         >
             <DateField
-                label="Arrival"
+                field="arrival"
                 value={arrival}
                 onChange={date => {
                     setArrival(date);
@@ -178,14 +182,14 @@ export function BookingForm() {
                 }}
             />
             <DateField
-                label="Departure"
+                field="departure"
                 value={departure}
                 arrival={arrival}
                 onChange={setDeparture}
             />
             <GuestField />
             <button type="submit" className="cursor-pointer relative col-span-3 flex min-h-12 items-center justify-center bg-cream px-10 text-sm text-ink md:col-span-1 md:pr-12 md:pl-5">
-                Check availability
+                {messages.checkAvailability}
                 <ArrowUpRight className="absolute right-4 size-4" />
             </button>
         </form>

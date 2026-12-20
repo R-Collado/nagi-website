@@ -1,9 +1,8 @@
 'use client';
 
+import { defaultLanguage, getCatalog, languages, type Language } from '@/i18n/catalog';
 import { useSyncExternalStore } from 'react';
 
-export const languages = { en: 'English', ja: '日本語', es: 'Español', ca: 'Català' };
-type Language = keyof typeof languages;
 const key = 'nagi.language';
 const listeners = new Set<() => void>();
 let current: Language | undefined;
@@ -21,11 +20,12 @@ function getLanguage(): Language {
     if (current) return current;
     try {
         const saved = sessionStorage.getItem(key);
-        if (isLanguage(saved)) return saved;
+        if (isLanguage(saved)) current = saved;
     } catch {
         // Storage can be blocked in private browsing.
     }
-    return 'en';
+    current ??= defaultLanguage;
+    return current;
 }
 
 function setLanguage(code: string) {
@@ -40,6 +40,6 @@ function setLanguage(code: string) {
 }
 
 export function useLanguage() {
-    const language = useSyncExternalStore<Language>(subscribe, getLanguage, () => 'en');
-    return { language, setLanguage };
+    const language = useSyncExternalStore<Language>(subscribe, getLanguage, () => defaultLanguage);
+    return { language, setLanguage, ...getCatalog(language) };
 }

@@ -1,8 +1,9 @@
 'use client';
 
+import { useLanguage } from '@/data/language';
 import { createContext, useContext, useRef, type ReactNode } from 'react';
 import { bookingPolicy as policy, type PolicySection } from '@/data/bookingPolicy';
-import { openDialog } from '@/components/ui/openDialog';
+import { closeDialog, openDialog } from '@/components/ui/openDialog';
 
 const PolicyContext = createContext<((trigger: HTMLButtonElement, section?: PolicySection) => void) | null>(null);
 
@@ -22,6 +23,7 @@ export function BookingPolicyButton({ children, section, className = '' }: {
 }
 
 export function BookingPolicyDialog({ children }: { children: ReactNode }) {
+    const { locale } = useLanguage();
     const dialog = useRef<HTMLDialogElement>(null);
     const content = useRef<HTMLDivElement>(null);
     const opener = useRef<HTMLButtonElement>(null);
@@ -41,12 +43,12 @@ export function BookingPolicyDialog({ children }: { children: ReactNode }) {
             <dialog ref={dialog} aria-labelledby="policy-title" data-lenis-prevent
                 onClose={() => opener.current?.focus({ preventScroll: true })}
                 onClick={event => {
-                    if (event.target === event.currentTarget) dialog.current?.close();
+                    if (event.target === event.currentTarget) closeDialog(dialog.current);
                 }}
                 className="fixed m-auto h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-cream text-ink backdrop:bg-night/90 min-[851px]:h-[91dvh] min-[851px]:max-h-220 min-[851px]:w-[94vw] min-[851px]:max-w-220">
                 <div className="flex h-full flex-col">
                     <div className="flex shrink-0 justify-end px-3 pt-2">
-                        <button type="button" aria-label="Close policy" onClick={() => dialog.current?.close()}
+                        <button type="button" aria-label="Close policy" onClick={() => closeDialog(dialog.current)}
                             className="size-12 cursor-pointer text-3xl font-light">×</button>
                     </div>
                     <div ref={content} role="region" aria-labelledby="policy-title" tabIndex={0}
@@ -62,7 +64,7 @@ export function BookingPolicyDialog({ children }: { children: ReactNode }) {
                             </section>
                         ))}
                         <p className="border-t border-stone pt-6 text-sm text-ash">Last updated　<time dateTime={policy.updated}>
-                            {new Date(policy.updated).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
+                            {new Date(policy.updated).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' })}
                         </time></p>
                     </div>
                 </div>

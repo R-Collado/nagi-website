@@ -24,7 +24,7 @@ export default function NotFound() {
 
             <section className="flex flex-col px-[6.4%] pt-14 pb-7 lg:col-start-1 lg:row-start-1 lg:px-[13%] lg:pt-28">
                 <div className="my-auto">
-                    <p className="flex items-center gap-4 text-[10px] tracking-[.18em] text-gold uppercase">
+                    <p className="hero-fade flex items-center gap-4 text-[10px] tracking-[.18em] text-gold uppercase">
                         <svg aria-hidden="true" width="46" height="20" viewBox="0 0 46 20" fill="none" stroke="currentColor">
                             <circle cx="10" cy="10" r="9" />
                             <circle cx="10" cy="10" r="5.5" />
@@ -32,7 +32,7 @@ export default function NotFound() {
                         </svg>
                         Page not found
                     </p>
-                    <h1 className="mt-5 font-serif text-[min(18vw,6.5rem)] leading-none font-light lg:mt-8 lg:text-[8.6vw]">
+                    <h1 className="hero-fade [--stagger:160ms] mt-5 font-serif text-[min(18vw,6.5rem)] leading-none font-light lg:mt-8 lg:text-[8.6vw]">
                         Room <em>404.</em>
                     </h1>
                     <p className="mt-6 text-sm leading-relaxed text-paper/80 lg:mt-8 lg:text-base">

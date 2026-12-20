@@ -1,5 +1,7 @@
 'use client';
 
+import { useLanguage } from '@/data/language';
+import { Message } from '@/i18n/Message';
 import Link from 'next/link';
 import { getImageProps } from 'next/image';
 import courtyardDesktop from '@/images/hero/courtyard-desktop.webp';
@@ -33,6 +35,7 @@ function numberLabel(value: number) {
 }
 
 export function Hero() {
+    const { messages } = useLanguage();
     const [backgroundReady, setBackgroundReady] = useState(false);
     const [active, setActive] = useState(0);
     const start = useRef<{ x: number; y: number } | null>(null);
@@ -102,26 +105,24 @@ export function Hero() {
             <div className="mx-auto flex min-h-svh max-w-360 flex-col items-center justify-between gap-16 px-5 pt-[max(7rem,16svh)] pb-7 text-center sm:px-12 lg:items-start lg:px-10 lg:pt-[max(8rem,31svh)] lg:pb-8 lg:text-left">
                 <div>
                     <p className="hero-fade text-eyebrow uppercase lg:text-base" onAnimationStart={event => { if (event.animationName === "hero-fallback") setBackgroundReady(true); }}>
-                        <span className="lg:hidden">Kitahama, Osaka</span>
-                        <span className="hidden lg:inline">Osaka, Japan</span>
+                        <span className="lg:hidden">{messages.kitahama}</span>
+                        <span className="hidden lg:inline">{messages.osaka}</span>
                     </p>
                     <h1 className="hero-fade [--stagger:160ms] mt-4 font-serif text-hero leading-none font-light lg:mt-6 lg:text-[clamp(4.5rem,7vw,7.5rem)]">
-                        A quiet corner
-                        <br />
-                        of <em>Osaka.</em>
+                        <Message id="homeTitle" />
                     </h1>
                 </div>
 
                 <div className="hero-fade [--stagger:340ms] flex w-full flex-col items-center gap-4 lg:flex-row lg:justify-between">
                     <Link href="/reservation" className="inline-flex items-center gap-6 border border-paper/80 px-6 py-3.5 text-sm lg:hidden">
-                        Book a Stay
+                        {messages.bookStay}
                         <ArrowUpRight className="size-4" />
                     </Link>
                     <a href="#hotel" className="hidden items-center gap-4 text-sm hover:text-gold lg:inline-flex">
                         <span aria-hidden="true" className="overflow-hidden text-2xl">
                             <span className="block motion-safe:animate-explore-arrow">↓</span>
                         </span>
-                        Explore the hotel
+                        {messages.exploreHotel}
                     </a>
                     <span className="sr-only" aria-live="polite" aria-atomic="true">
                         {slides[active].label}, {active + 1} of {slides.length}
@@ -141,7 +142,7 @@ export function Hero() {
                         ))}
                     </div>
                     <div className="hidden items-center gap-5 lg:flex">
-                        <button type="button" aria-label="Previous photo" onClick={() => move(-1)} className="size-11 cursor-pointer text-2xl hover:text-gold">←</button>
+                        <button type="button" aria-label={messages.previousPhoto} onClick={() => move(-1)} className="size-11 cursor-pointer text-2xl hover:text-gold">←</button>
                         <div aria-hidden="true" className="flex items-center gap-3 text-xs">
                             {numberLabel(active + 1)}
                             <div className="flex w-16 bg-paper/40">
@@ -151,7 +152,7 @@ export function Hero() {
                             </div>
                             {numberLabel(slides.length)}
                         </div>
-                        <button type="button" aria-label="Next photo" onClick={() => move(1)} className="-mr-3 size-11 cursor-pointer text-2xl hover:text-gold">→</button>
+                        <button type="button" aria-label={messages.nextPhoto} onClick={() => move(1)} className="-mr-3 size-11 cursor-pointer text-2xl hover:text-gold">→</button>
                     </div>
                 </div>
             </div>

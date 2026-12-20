@@ -274,3 +274,35 @@ body > header {
     animation: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open]:not(#nagi-intro) {
+    clip-path: inset(0);
+    transition: clip-path 480ms cubic-bezier(0.65, 0, 0.25, 1);
+  }
+
+  dialog[open]:not(#nagi-intro)::backdrop {
+    opacity: 1;
+    transition: opacity 400ms ease;
+  }
+
+  @starting-style {
+    dialog[open]:not(#nagi-intro) {
+      clip-path: inset(100% 0 0);
+    }
+
+    dialog[open]:not(#nagi-intro)::backdrop {
+      opacity: 0;
+    }
+  }
+
+  dialog[open][data-closing]:not(#nagi-intro) {
+    clip-path: inset(100% 0 0);
+    transition-duration: 360ms;
+  }
+
+  dialog[open][data-closing]:not(#nagi-intro)::backdrop {
+    opacity: 0;
+    transition-duration: 320ms;
+  }
+}

@@ -1,6 +1,7 @@
 'use client';
 
-import { openDialog } from '@/components/ui/openDialog';
+import { Message } from '@/i18n/Message';
+import { closeDialog, openDialog } from '@/components/ui/openDialog';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
@@ -15,7 +16,7 @@ const titleStyle = 'font-serif text-title font-light';
 function DiscoverRoom({ number, onNavigate }: { number: string; onNavigate?: () => void }) {
     return (
         <Link href={`/rooms?room=${number}#room-photos`} onNavigate={onNavigate} className={`${linkStyle} mt-6`}>
-            Discover room <ArrowUpRight className="size-4" />
+            <Message id="discoverRoom" /> <ArrowUpRight className="size-4" />
         </Link>
     );
 }
@@ -50,11 +51,11 @@ export function Rooms() {
                     <div className="text-center lg:text-left">
                         <p className="text-eyebrow uppercase text-ash">Stay</p>
                         <h2 id="rooms-title" className="mt-4 font-serif text-heading font-light">
-                            Rooms &amp; <em>suites</em>
+                            <Message id="roomsHeading" />
                         </h2>
                     </div>
                     <Link href="/rooms" className="hidden items-center gap-4 border-b pb-1 text-sm lg:inline-flex">
-                        View all rooms <ArrowUpRight className="size-4" />
+                        <Message id="viewRooms" /> <ArrowUpRight className="size-4" />
                     </Link>
                 </div>
 
@@ -150,10 +151,10 @@ export function Rooms() {
                 </div>
             </div>
 
-            <dialog ref={dialog} aria-label="Inside NAGI" className="room-reveal fixed m-auto max-h-[90svh] w-[94vw] max-w-3xl bg-cream px-4 pb-8 text-ink backdrop:bg-black/60 sm:px-8">
+            <dialog ref={dialog} aria-label="Inside NAGI" className="fixed m-auto max-h-[90svh] w-[94vw] max-w-3xl bg-cream px-4 pb-8 text-ink backdrop:bg-black/60 sm:px-8">
                 <div className="sticky top-0 z-10 flex justify-between bg-cream py-4 text-sm">
                     <span>Inside NAGI</span>
-                    <button className="cursor-pointer underline underline-offset-4" onClick={() => dialog.current?.close()}>Close</button>
+                    <button className="cursor-pointer underline underline-offset-4" onClick={() => closeDialog(dialog.current)}>Close</button>
                 </div>
                 {preview === 'plan' ? plan : room && (
                     <article>
