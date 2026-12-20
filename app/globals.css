@@ -214,3 +214,63 @@ dialog :focus-visible {
 body:has(#room-404) > :is(header, footer) {
   display: none;
 }
+
+/* Page snapshots exclude the body's background during the crossfade. */
+@layer base {
+  main {
+    background-color: var(--color-cream);
+  }
+}
+
+/* Keep navigation above the incoming page throughout the crossfade. */
+body > header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 2;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the previous photo opaque beneath the incoming one. */
+  ::view-transition-old(.page-out) {
+    animation: none;
+  }
+
+  ::view-transition-group(.page-lift) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(.page-lift) {
+    animation: page-fade 420ms ease-out both, page-lift 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes page-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes page-lift {
+    from { translate: 0 12px; }
+    to { translate: 0 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

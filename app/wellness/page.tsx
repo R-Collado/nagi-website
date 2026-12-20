@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
-import bath from '@/images/wellness/private-baths.webp';
-import tea from '@/images/wellness/tea-rituals.webp';
-import massage from '@/images/wellness/treatments.webp';
-import courtyard from '@/images/booking/courtyard.webp';
-import teaRoom from '@/images/dining/sumi/01-dining-room.webp';
+import hero from '@/images/wellness/01-hero.webp';
+import bath from '@/images/wellness/02-japanese-baths.webp';
+import tea from '@/images/wellness/03-tea-ritual.webp';
+import matcha from '@/images/wellness/04-matcha-and-wagashi.webp';
+import massage from '@/images/wellness/05-in-room-treatments.webp';
+import stay from '@/images/wellness/06-stay.webp';
 
 export const metadata = {
     title: 'Wellness | NAGI Osaka',
@@ -46,7 +47,7 @@ export default function WellnessPage() {
         <main>
             <section className="relative isolate grid min-h-[max(36rem,90svh)] items-end bg-night px-[6%] pb-44 text-paper md:min-h-[max(32rem,59vw)] md:items-center md:px-[6.6%] md:pb-0">
                 <div className="absolute inset-0 -z-10 md:left-[47.4%]">
-                    <Image src={bath} alt="" fill preload sizes="(min-width: 768px) 53vw, 100vw" className="object-cover object-[center_66%]" />
+                    <Image src={hero} alt="" fill preload sizes="(min-width: 768px) 53vw, 100vw" className="object-cover object-[center_66%]" />
                     <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-black/40 md:from-black/5" />
                 </div>
                 <div>
@@ -92,10 +93,10 @@ export default function WellnessPage() {
                 <div className="mx-auto grid max-w-400 items-center gap-y-10 px-[6%] py-12 md:grid-cols-[40%_52%] md:justify-between md:py-16">
                     <div className="relative aspect-[1.08] md:col-start-2 md:aspect-[0.94]">
                         <div className="absolute inset-0 bottom-[9%] right-[17%]">
-                            <Image src={tea} alt="Tea poured from a ceramic pot" fill sizes="(min-width: 768px) 40vw, 75vw" className="object-cover object-[56%_center]" />
+                            <Image src={tea} alt="Matcha being whisked in a ceramic bowl" fill sizes="(min-width: 768px) 40vw, 75vw" className="object-cover object-[56%_center]" />
                         </div>
                         <div className="absolute right-0 bottom-0 h-[48%] w-[41%] border-t-8 border-l-8 border-night">
-                            <Image src={teaRoom} alt="" fill sizes="30vw" className="object-cover object-left" />
+                            <Image src={matcha} alt="Matcha and wagashi beside a bamboo whisk" fill sizes="30vw" className="object-cover" />
                         </div>
                     </div>
                     <div className="md:col-start-1 md:row-start-1 md:pl-[5%]">
@@ -158,7 +159,7 @@ export default function WellnessPage() {
             </section>
 
             <section className="relative isolate grid min-h-[max(21rem,35vw)] place-content-center justify-items-center gap-12 bg-night px-5 text-center text-paper">
-                <Image src={courtyard} alt="" fill sizes="100vw" className="-z-10 object-cover object-[center_60%] brightness-50" />
+                <Image src={stay} alt="" fill sizes="100vw" className="-z-10 object-cover object-[center_60%] brightness-50" />
                 <h2 className="font-serif text-heading font-light">A little longer <em className="block">in the quiet.</em></h2>
                 <Link href="/rooms" className="inline-flex items-center gap-6 border-b pb-1 text-button">
                     Explore rooms &amp; suites <ArrowUpRight className="size-4" />

@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
-import baths from '@/images/wellness/private-baths.webp';
-import tea from '@/images/wellness/tea-rituals.webp';
-import treatments from '@/images/wellness/treatments.webp';
+import baths from '@/images/wellness/01-hero.webp';
+import tea from '@/images/wellness/03-tea-ritual.webp';
+import treatments from '@/images/wellness/05-in-room-treatments.webp';
 
 const experiences = [
     {
         title: 'Private baths',
         photo: baths,
         href: '/wellness#baths',
-        alt: 'Steam rising from a stone bath beside a garden lantern',
+        alt: 'Water flowing into a steaming bath beneath a lantern',
         layout: 'sm:row-span-2 sm:row-start-2 lg:row-span-3 lg:row-start-1',
         crop: 'object-[center_70%] lg:aspect-[2/3]',
     },
@@ -18,9 +18,9 @@ const experiences = [
         title: 'Tea rituals',
         photo: tea,
         href: '/wellness#tea',
-        alt: 'Tea being poured into a ceramic cup',
+        alt: 'Matcha being whisked in a ceramic bowl',
         layout: 'sm:col-start-2 sm:row-start-2 lg:row-start-1',
-        crop: 'lg:aspect-[5/3]',
+        crop: 'object-[center_57%] lg:aspect-[5/3]',
     },
     {
         title: 'In-room treatments',
