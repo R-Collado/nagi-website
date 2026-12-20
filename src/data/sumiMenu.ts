@@ -2,7 +2,7 @@ export const sumiMenu = [
     {
         label: 'Osaka specialities',
         title: 'Osaka specialities',
-        dishes: [
+        items: [
             {
                 name: 'Sumi Takoyaki',
                 price: '¥1,600',
@@ -35,7 +35,7 @@ export const sumiMenu = [
     {
         label: 'Starters',
         title: 'To begin',
-        dishes: [
+        items: [
             {
                 name: 'Seasonal Sashimi',
                 price: '¥3,800',
@@ -61,7 +61,7 @@ export const sumiMenu = [
     {
         label: 'Charcoal grill',
         title: 'From the charcoal grill',
-        dishes: [
+        items: [
             {
                 name: 'Charcoal-grilled Sea Bass',
                 price: '¥3,600',
@@ -98,7 +98,7 @@ export const sumiMenu = [
     {
         label: 'Rice & noodles',
         title: 'Rice & noodles',
-        dishes: [
+        items: [
             {
                 name: 'Wagyu Garlic Rice',
                 price: '¥2,800',
@@ -125,7 +125,7 @@ export const sumiMenu = [
     {
         label: 'Desserts',
         title: 'Something sweet',
-        dishes: [
+        items: [
             {
                 name: 'Uji Matcha Tiramisu',
                 price: '¥1,400',
