@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { VenueHero } from './VenueHero';
 import { DiningMenu } from '@/components/ui/DiningMenu';
 import { venues } from '@/data/dining';
 import diningRoom from '@/images/dining/sumi/01-dining-room.webp';
@@ -34,9 +35,7 @@ export default function DiningPage() {
             <h1 className="sr-only">Dining &amp; Bar</h1>
             <div className="relative grid pt-20 md:grid-cols-2 md:pt-0">
                 {dining.map(venue => (
-                    <section key={venue.id} className="relative isolate flex min-h-[max(19rem,88vw)] flex-col justify-end px-[6%] pb-10 md:min-h-[max(34rem,61vw)] md:px-[9%] md:pb-[9%]">
-                        <Image src={venue.hero} alt="" fill preload sizes="(min-width: 768px) 50vw, 100vw"
-                            className="absolute -z-20 object-cover object-center" />
+                    <VenueHero key={venue.id} photo={venue.hero}>
                         <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/10 to-black/35" />
                         <a href={`#${venue.id}`} className="self-start after:absolute after:inset-0">
                             <p className="text-eyebrow uppercase">{venue.type}</p>
@@ -46,7 +45,7 @@ export default function DiningPage() {
                             <span className="text-xs sm:text-sm">{venue.hours.map(hour => hour.time).join('　/　')}</span>
                             <DiningMenu venue={venue.id} />
                         </div>
-                    </section>
+                    </VenueHero>
                 ))}
                 <span aria-hidden="true" className="absolute top-1/2 left-1/2 z-10 hidden size-[6vw] cursor-default select-none -translate-1/2 place-items-center rounded-full bg-cream text-[2vw] text-taupe md:grid">凪</span>
             </div>
