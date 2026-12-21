@@ -19,11 +19,11 @@ export function Directions() {
         );
     } else if (origin !== 'Kitahama Station') {
         const url = 'https://www.google.com/maps/dir/?api=1&destination=Kitahama+Station+Osaka+Japan&travelmode=transit&origin=';
-        steps.push([origin, <a key={origin} className="underline underline-offset-4" href={url + encodeURIComponent(origin + ', Japan')}>View transit directions to Kitahama Station on Google Maps ↗</a>]);
+        steps.push([origin, <a key={origin} className="underline underline-offset-4" href={url + encodeURIComponent(origin + ', Japan')}>View public transport routes to Kitahama Station on Google Maps ↗</a>]);
     }
     steps.push(
         ['Kitahama', origin === 'Kitahama Station' ? 'Start at Kitahama Station (K14).' : 'Leave the train at Kitahama Station (K14).'],
-        ['NAGI', 'Use the hotel map for the final walk.'],
+        ['NAGI', 'The map shows the hotel’s approximate location in Kitahama.'],
     );
 
     return (
@@ -59,7 +59,7 @@ export function Directions() {
 
 const places = [
     { name: 'Central Public Hall', position: 'left-[25%] top-[32%]', image: hall,
-        description: 'For a view of the red brick façade framed by trees, pause on the opposite bank.' },
+        description: 'For a view of the red-brick façade framed by trees, pause on the opposite bank.' },
     { name: 'Kitahama lanes', position: 'left-[53%] top-[79%]', image: lanes,
         description: 'Turn away from the river and follow the narrow streets past wooden doorways and small cafés.' },
     { name: 'Nakanoshima Park', position: 'left-[82%] top-[26%]', image: park,

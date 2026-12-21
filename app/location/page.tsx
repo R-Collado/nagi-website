@@ -1,3 +1,4 @@
+import { locationNote } from '@/data/hotel';
 import { Message } from '@/i18n/Message';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import Link from 'next/link';
@@ -10,8 +11,8 @@ import exterior from '@/images/location/06-hotel-dusk.webp';
 import { Directions, Guide } from './LocationGuide';
 
 export const metadata = {
-    title: 'Location & Access | NAGI Osaka',
-    description: 'Find NAGI near Kitahama Station and explore the streets and riverside of Nakanoshima.',
+    title: 'Location & access | NAGI Osaka',
+    description: 'Explore Kitahama and the riverside paths of Nakanoshima near NAGI, a fictional hotel in Osaka.',
 };
 
 const heading = 'mt-6 font-serif text-[clamp(2.6rem,4.9vw,5rem)] leading-[1.1] font-light';
@@ -49,12 +50,12 @@ export default function LocationPage() {
                         <p className="lg:text-lg">Kitahama, Chuo-ku, Osaka, Japan</p>
                         <p lang="ja" className="mt-3 font-serif tracking-widest text-ash">大阪市中央区北浜</p>
                     </address>
-                    <p className="mt-8 text-sm text-ash lg:text-base">Nearest station　·　Kitahama K14</p>
+                    <p className="mt-8 text-sm text-ash lg:text-base">Nearest station　·　Kitahama (K14)</p>
                     <div className="mt-9 flex gap-x-[16%]">
                         <a href="#map" className={action}>View map <ArrowUpRight className="size-4" /></a>
                         <TaxiCard className={action} />
                     </div>
-                    <p className="mt-6 text-xs text-ash">Concept location　/　Street address pending</p>
+                    <p className="mt-6 text-xs text-ash">{locationNote}</p>
                 </div>
             </section>
 

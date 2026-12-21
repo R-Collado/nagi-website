@@ -1,4 +1,6 @@
+import { privateBathFAQ, shiatsu, teaRitual } from '@/data/hotel';
 import { Message } from '@/i18n/Message';
+import { experienceCancellation } from '@/data/bookingPolicy';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,12 +14,12 @@ import stay from '@/images/wellness/06-stay.webp';
 
 export const metadata = {
     title: 'Wellness | NAGI Osaka',
-    description: 'Explore Japanese baths, a guided tea ritual and in-room treatments at NAGI in Kitahama, Osaka.',
+    description: 'Enjoy shared Japanese baths, a guided tea ritual and in-room treatments at NAGI in Kitahama, Osaka.',
 };
 
 const treatments = [
     {
-        name: 'Japanese shiatsu', minutes: 60, price: '¥14,000',
+        name: 'Japanese shiatsu', minutes: shiatsu.minutes, price: `¥${shiatsu.price.toLocaleString('en-GB')}`,
         description: 'Firm, rhythmic pressure through light clothing, with extra time for the shoulders and lower back. No oil is used.',
     },
     {
@@ -30,15 +32,15 @@ const treatments = [
     },
     {
         name: 'Foot & lower leg massage', minutes: 45, price: '¥10,000',
-        description: 'A warm towel wrap followed by kneading along the calves, arches and soles. A quiet end to a day of walking.',
+        description: 'A warm towel wrap followed by a massage of the calves, arches and soles.',
     },
 ];
 
 const questions = [
-    ['How do I arrange a session?', 'Contact reception to arrange a tea ritual or an in-room treatment. The Japanese baths are open without a reservation.'],
+    ['How do I book a tea ritual or treatment?', 'You can add a tea ritual or shiatsu treatment when you book your room. For other treatments or to arrange a time, please contact reception.'],
     ['What should I bring to the baths?', 'Towels are provided at the baths.'],
-    ['Can I change or cancel a booking?', 'Please contact reception to discuss changes or cancellations.'],
-    ['Which rooms have a private bath?', 'The Garden Suite and Nagi Residence each have a private outdoor bath.'],
+    ['Can I change or cancel an experience?', `${experienceCancellation} Please contact reception for changes or cancellations.`],
+    privateBathFAQ,
 ];
 
 const heading = 'font-serif text-[clamp(2.5rem,4.6vw,4.75rem)] leading-[1.08] font-light';
@@ -83,10 +85,10 @@ export default function WellnessPage() {
                         <h2 className={heading}>Japanese <em>baths</em></h2>
                     </div>
                     <div>
-                        <p className="text-ash">Wash at a seated shower, then slip into the warm stone bath. Stay a while by the garden before returning to your room. Separate baths are available for women and men.</p>
+                        <p className="text-ash">Our shared Japanese baths are open to all hotel guests, with separate facilities for men and women. Please wash at a seated shower before entering the warm stone bath.</p>
                         <div className="mt-8 border-t border-stone pt-5 text-sm lg:mt-12 lg:text-base">
-                            <p>06:00 – 23:00　·　Included in your stay</p>
-                            <p className="mt-2 text-ash">Towels are provided. No reservation needed.</p>
+                            <p>06:00–23:00　·　Included in your stay</p>
+                            <p className="mt-2 text-ash">We provide towels. No booking is needed.</p>
                         </div>
                     </div>
                 </div>
@@ -107,7 +109,7 @@ export default function WellnessPage() {
                         <h2 className={heading}>Tea <em>ritual</em></h2>
                         <p className="mt-7 text-paper/80">Start with a seasonal sweet as your host prepares the first bowl of matcha. Then take the bamboo whisk and learn how to bring a fine foam to the surface.</p>
                         <div className="mt-10 border-t border-paper/40 pt-5 text-sm lg:mt-16 lg:text-base">
-                            <p>45 min　·　¥4,500 per guest　·　By reservation</p>
+                            <p>{teaRitual.minutes} min　·　¥{teaRitual.price.toLocaleString('en-GB')} per guest　·　By appointment</p>
                             <p className="mt-2 text-paper/80">Meet in the tea room beside the courtyard.</p>
                         </div>
                     </div>
@@ -119,7 +121,7 @@ export default function WellnessPage() {
                     <p className={label}>03　/　Touch</p>
                     <h2 className={heading}>In-room <em>treatments</em></h2>
                 </div>
-                <p data-scroll-reveal="" className="px-[6%] text-ash md:px-0 md:pl-6">Your therapist brings a portable table and fresh linens to your room. Before you begin, choose your preferred pressure and the areas you’d like to focus on.</p>
+                <p data-scroll-reveal="" className="px-[6%] text-ash md:px-0 md:pl-6">Your therapist brings a massage table and fresh linen to your room. Let them know how much pressure you prefer and which areas need attention.</p>
                 <div data-scroll-reveal="" className="relative -order-1 mb-4 aspect-[1.45] md:order-none md:mb-0 md:aspect-auto">
                     <Image src={massage} alt="A therapist pouring massage oil into their hand" fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" />
                 </div>

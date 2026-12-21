@@ -12,7 +12,7 @@ export default function NotFound() {
             <nav aria-label="Hotel" className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-[5.5%] py-4 lg:px-[3.8%] lg:py-6">
                 <Logo />
                 <Link href="/reservation" className="inline-flex items-center gap-3 border border-paper/75 px-3 py-2 text-xs lg:gap-5 lg:px-5 lg:py-2.5 lg:text-sm">
-                    Book a Stay <ArrowUpRight className="size-4" />
+                    Book a stay <ArrowUpRight className="size-4" />
                 </Link>
             </nav>
 

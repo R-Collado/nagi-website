@@ -53,7 +53,7 @@ export function RoomExplorer() {
             </div>
             <div id="room-photos" data-scroll-reveal="" className="flex min-w-0 scroll-mt-24 flex-col lg:col-start-2 lg:row-span-3 lg:row-start-1">
                 <div className="mb-5 flex items-center gap-4 text-sm sm:gap-8 sm:text-base">
-                    {['Photography', 'Hotel plan'].map((label, index) => (
+                    {['Photos', 'Hotel plan'].map((label, index) => (
                         <button key={label} aria-pressed={plan === (index === 1)} onClick={() => { setPrevious(null); setPlan(index === 1); }}
                             className="cursor-pointer border-b border-transparent pb-1 text-taupe aria-pressed:border-[#986932] aria-pressed:text-ink">{label}</button>
                     ))}
@@ -123,7 +123,7 @@ export function RoomExplorer() {
                 </div>
                 <div className="mt-9 flex items-center justify-between">
                     <Link href={`/reservation?room=${room.number}`} className="flex items-center gap-2 border-b pb-1">
-                        Book room <ArrowUpRight className="size-4" />
+                        Book this room <ArrowUpRight className="size-4" />
                     </Link>
                     <a href="#compare">Compare rooms　↓</a>
                 </div>

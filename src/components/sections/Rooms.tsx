@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import { rememberRoom, useSelectedRoomIndex } from '@/data/roomSelection';
-import { rooms } from '@/data/rooms';
+import { useRoomCopy } from '@/i18n/useRoomCopy';
 import { RoomPlan } from '@/components/ui/RoomPlan';
 import Link from 'next/link';
 
@@ -22,6 +22,7 @@ function DiscoverRoom({ number, onNavigate }: { number: string; onNavigate?: () 
 }
 
 export function Rooms() {
+    const { rooms, m } = useRoomCopy();
     const saved = useSelectedRoomIndex();
     const [collapsed, setCollapsed] = useState(false);
     const selected = collapsed ? null : saved;
@@ -49,7 +50,7 @@ export function Rooms() {
             <div className="mx-auto max-w-300 px-5 sm:px-12 lg:w-[87%] lg:px-0 xl:w-4/5">
                 <div data-scroll-reveal="" className="flex items-end justify-center lg:justify-between">
                     <div className="text-center lg:text-left">
-                        <p className="text-eyebrow uppercase text-ash">Stay</p>
+                        <p className="text-eyebrow uppercase text-ash">{m.stayLabel}</p>
                         <h2 id="rooms-title" className="mt-4 font-serif text-heading font-light">
                             <Message id="roomsHeading" />
                         </h2>
@@ -82,13 +83,13 @@ export function Rooms() {
                         ))}
                     </div>
                     <button data-scroll-reveal="" onClick={() => openPreview('plan')} className="mx-auto mt-9 flex cursor-pointer items-center gap-8 border px-6 py-3.5 text-sm">
-                        Inside NAGI <ArrowUpRight className="size-4" />
+                        {m.inside} <ArrowUpRight className="size-4" />
                     </button>
                 </div>
 
                 <div className="hidden lg:block">
                     <div data-scroll-reveal="" className="my-12 flex gap-16">
-                        {['Photos', 'Inside NAGI'].map((label, index) => (
+                        {[m.photos, m.inside].map((label, index) => (
                             <button
                                 key={label}
                                 aria-pressed={showPlan === Boolean(index)}
@@ -151,10 +152,10 @@ export function Rooms() {
                 </div>
             </div>
 
-            <dialog ref={dialog} aria-label="Inside NAGI" className="fixed m-auto max-h-[90svh] w-[94vw] max-w-3xl bg-cream px-4 pb-8 text-ink backdrop:bg-black/60 sm:px-8">
+            <dialog ref={dialog} aria-label={m.inside} className="fixed m-auto max-h-[90svh] w-[94vw] max-w-3xl bg-cream px-4 pb-8 text-ink backdrop:bg-black/60 sm:px-8">
                 <div className="sticky top-0 z-10 flex justify-between bg-cream py-4 text-sm">
-                    <span>Inside NAGI</span>
-                    <button className="cursor-pointer underline underline-offset-4" onClick={() => closeDialog(dialog.current)}>Close</button>
+                    <span>{m.inside}</span>
+                    <button className="cursor-pointer underline underline-offset-4" onClick={() => closeDialog(dialog.current)}>{m.close}</button>
                 </div>
                 {preview === 'plan' ? plan : room && (
                     <article>

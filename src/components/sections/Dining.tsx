@@ -29,7 +29,7 @@ export function Dining() {
                     >
                         <Image
                             src={venue.photo}
-                            alt={venue.alt}
+                            alt={messages[`${venue.id}Alt`]}
                             sizes="(min-width: 1024px) 100vw, (min-width: 640px) 46vw, 95vw"
                             className="aspect-[3/2] w-full object-cover object-[66%_center] sm:aspect-[9/10] lg:absolute lg:inset-0 lg:-z-20 lg:size-full lg:object-center"
                         />
@@ -53,7 +53,7 @@ export function Dining() {
                 <div
                     data-scroll-reveal=""
                     role="group"
-                    aria-label="Choose a dining venue"
+                    aria-label={messages.chooseVenue}
                     className="pointer-events-none absolute inset-x-0 bottom-12 mx-auto hidden w-[87%] max-w-300 justify-end gap-6 lg:flex xl:w-4/5"
                 >
                     {venues.map((venue, index) => (

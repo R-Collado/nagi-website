@@ -28,7 +28,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
     title: 'NAGI | A quiet corner of Osaka',
     description:
-        'A 32-room hotel built around a single maple in Kitahama, Osaka.',
+        'A fictional 32-room hotel built around a single maple in Kitahama, Osaka.',
 };
 
 export default function RootLayout({

@@ -3,7 +3,6 @@
 import { useLanguage } from '@/data/language';
 import type { Messages } from '@/i18n/en';
 import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
-import { bookingPolicy } from '@/data/bookingPolicy';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -77,7 +76,7 @@ export function Footer() {
                                     </li>
                                 ))}
                                 {group.showPolicy && (
-                                    <li><BookingPolicyButton className="hover:text-gold">{bookingPolicy.link}</BookingPolicyButton></li>
+                                    <li><BookingPolicyButton className="hover:text-gold">{m.policyLink}</BookingPolicyButton></li>
                                 )}
                             </ul>
                         );

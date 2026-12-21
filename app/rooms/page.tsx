@@ -1,3 +1,4 @@
+import { breakfastHours, breakfastPrice, checkInTime, checkOutTime, lateCheckOutTime, privateBathFAQ } from '@/data/hotel';
 import { Message } from '@/i18n/Message';
 import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
 import { bookingPolicy } from '@/data/bookingPolicy';
@@ -13,8 +14,8 @@ import { rooms } from '@/data/rooms';
 import { RoomExplorer } from './RoomExplorer';
 
 export const metadata = {
-    title: 'Rooms & Suites | NAGI Osaka',
-    description: 'Explore four room types at NAGI in Kitahama, Osaka. Compare garden views, private baths, bedding and space.',
+    title: 'Rooms & suites | NAGI Osaka',
+    description: 'Compare the four rooms and suites at NAGI in Kitahama, Osaka, including floor area, beds, views and private outdoor baths.',
 };
 
 const amenities = [
@@ -25,11 +26,11 @@ const amenities = [
 
 const questions = [
     [bookingPolicy.question, bookingPolicy.answer, true],
-    ['When can I check in and out?', 'Please check your reservation confirmation for arrival and departure times.'],
-    ['Which rooms have a private outdoor bath?', 'The Garden Suite and Nagi Residence each have a private outdoor bath.'],
-    ['Can I request a particular room?', 'Please contact the hotel to discuss your room preferences.'],
-    ['Is breakfast included in my stay?', 'Check the meal details in your reservation confirmation.'],
-    ['Can I leave my luggage before check-in?', 'Please contact the hotel before arrival to confirm luggage storage.'],
+    ['When can I check in and out?', `Check-in is from ${checkInTime} and check-out is by ${checkOutTime} JST. Late check-out until ${lateCheckOutTime} is available on request, subject to availability.`],
+    privateBathFAQ,
+    ['Can I request a particular room?', 'Please tell us your room preference when you book. We’ll do our best to accommodate your request.'],
+    ['Is breakfast included in my stay?', `Breakfast is included if you choose the breakfast rate. Otherwise, you can add it for ¥${breakfastPrice.toLocaleString('en-GB')} per guest per morning. Sumi serves breakfast from ${breakfastHours.replace('–', ' to ')}.`],
+    ['Can I leave my luggage before check-in?', 'Please ask reception about luggage storage before you arrive.'],
 ] as const;
 
 export default function RoomsPage() {
@@ -80,7 +81,7 @@ export default function RoomsPage() {
                     <div data-scroll-reveal="" className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="comparison-title">
                         <table className="w-full min-w-200 text-left text-base" aria-labelledby="comparison-title">
                             <thead className="border-t border-stone text-eyebrow uppercase text-ash">
-                                <tr>{['Room', 'Space', 'Guests', 'Bedding', 'Outlook', 'Outdoor bath'].map(label => (
+                                <tr>{['Room', 'Area', 'Guests', 'Beds', 'View', 'Outdoor bath'].map(label => (
                                     <th key={label} scope="col" className="py-4 font-normal">{label}</th>
                                 ))}</tr>
                             </thead>

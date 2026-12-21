@@ -1,10 +1,12 @@
-// The first arrival slot also anchors the provisional cancellation deadline.
-export const checkInHour = 15;
+import { checkInTime, checkOutTime } from './hotel';
+
 export const flexibleHours = 48;
 const experienceHours = 24;
+const flexibleDeadline = `${checkInTime} JST two days before arrival`;
+export const experienceCancellation = `You can cancel an additional experience free of charge up to ${experienceHours} hours before it begins.`;
 
 export function cancellationDeadline(arrival: string) {
-    const checkIn = Date.parse(`${arrival}T${checkInHour}:00:00+09:00`);
+    const checkIn = Date.parse(`${arrival}T${checkInTime}:00+09:00`);
     return checkIn - flexibleHours * 3600000;
 }
 
@@ -13,44 +15,44 @@ export const bookingPolicy = {
     emphasis: 'cancellation policy.',
     link: 'Booking & cancellation policy',
     agreement: 'booking and cancellation terms',
-    updated: '2026-12-20',
+    updated: '2026-12-21',
     question: 'What is your cancellation policy?',
-    answer: `Cancellation conditions vary depending on your selected rate. Flexible reservations may be cancelled free of charge up to ${flexibleHours} hours before arrival. Advance purchase reservations are non-refundable.`,
+    answer: `On a flexible rate, you can cancel free of charge until ${flexibleDeadline}. After that, we charge the first night’s room rate. Advance purchase rates are non-refundable.`,
     sections: [
         {
             id: 'confirmation',
             title: 'Reservations and confirmation',
-            text: 'Your confirmation sets out your dates, room, rate and selected experiences. Please review these details and let us know if anything needs correcting.',
+            text: `Please check the dates, room, rate and extras on your confirmation. Check-in is from ${checkInTime} and check-out is by ${checkOutTime}. All times are in Japan Standard Time (JST).`,
         },
         {
             id: 'flexible',
             title: 'Flexible rates',
-            text: `You may cancel free of charge until ${flexibleHours} hours before check-in at ${checkInHour}:00 JST on your arrival date. After this deadline, the cancellation charge is the first night’s room rate.`,
+            text: `You can cancel free of charge until ${flexibleDeadline}. For later cancellations, we charge the first night’s room rate.`,
         },
         {
             id: 'advance',
             title: 'Advance purchase rates',
-            text: 'Full payment is required at the time of booking. Advance purchase reservations are non-refundable, even if cancelled well before arrival.',
+            text: 'You pay in full when you book. This rate is non-refundable.',
         },
         {
             id: 'changes',
             title: 'Cancellations and modifications',
-            text: 'To cancel or change your stay, please contact reservations with your confirmation number. Changes depend on availability and the conditions of your original rate. All deadlines use Japan Standard Time (JST).',
+            text: 'To change or cancel your stay, please contact our reservations team with your confirmation number. Changes depend on availability and the terms of your original rate.',
         },
         {
             id: 'departures',
             title: 'No-shows and early departures',
-            text: 'If you do not arrive and have not cancelled, the full reservation amount is due. If you leave early, the conditions of your original reservation still apply.',
+            text: 'If you do not arrive, we charge the full reservation amount. If you leave early, the terms of your original reservation still apply.',
         },
         {
             id: 'payment',
             title: 'Payment conditions',
-            text: 'Flexible rates are payable at the hotel. Advance purchase rates are payable in full when you book. All totals are shown in Japanese yen and include taxes and fees.',
+            text: 'For flexible rates, please pay at the hotel. For advance purchase rates, payment is due in full when you book. All prices are in Japanese yen and include taxes and fees.',
         },
         {
             id: 'experiences',
             title: 'Additional services and experiences',
-            text: `You may cancel an additional experience free of charge up to ${experienceHours} hours before its scheduled start. Please contact reception to change or cancel a service.`,
+            text: `${experienceCancellation} Please contact reception to change or cancel an experience.`,
         },
     ],
 } as const;

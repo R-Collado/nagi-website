@@ -55,15 +55,15 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
             </section>
             <section className="flex flex-col justify-center px-[6%] py-9 lg:px-[8%]">
                 <h1 className="hero-fade mb-6 font-serif text-4xl font-light lg:text-[4vw]"><Message id="chooseRoom" /><span className="float-right mt-4 text-eyebrow font-sans">01　/　04</span></h1>
-                <fieldset className="border-t border-stone" aria-label="Room">
+                <fieldset className="border-t border-stone" aria-label="Room type">
                     {rooms.map(room => <label key={room.number} className={row}>
                         <input type="radio" name="room" className="size-4 shrink-0" disabled={!fits(room)} checked={room === s.room} onChange={() => update({room})} />
                         <span className="font-serif text-2xl leading-tight font-light xl:text-3xl">{room.name}</span>
-                        <span className="ml-auto text-right text-xs xl:text-sm">{fits(room) ? 'From ' + yen(base(room)*.9) + ' / night' : 'Max 2 per room'}</span>
+                        <span className="ml-auto text-right text-xs xl:text-sm">{fits(room) ? 'From ' + yen(base(room)*.9) + ' per night' : `Up to ${room.guests} guests per room`}</span>
                     </label>)}
                 </fieldset>
                 <h2 className="my-6 font-serif text-4xl font-light lg:text-[3vw]"><Message id="chooseRate" /></h2>
-                <fieldset className="border-t border-stone" aria-label="Rate">
+                <fieldset className="border-t border-stone" aria-label="Room rate">
                     {rates.map(({name, note, condition, section, price}, rate) => <div key={name} className={row + ' relative min-h-[84px] text-sm lg:text-base'}>
                         <input type="radio" id={`rate-${rate}`} name="rate" className="size-4 shrink-0" checked={s.rate === rate} onChange={() => update({rate})} />
                         <span>
@@ -74,7 +74,7 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
                                 </BookingPolicyButton>
                             </small>
                         </span>
-                        <span className="ml-auto shrink-0 text-xs lg:text-sm">{yen(price)} / night<small className="mt-1 block text-ash">{yen(price*nights)} total</small></span>
+                        <span className="ml-auto shrink-0 text-xs lg:text-sm">{yen(price)} per night<small className="mt-1 block text-ash">{yen(price*nights)} total</small></span>
                     </div>)}
                 </fieldset>
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4">

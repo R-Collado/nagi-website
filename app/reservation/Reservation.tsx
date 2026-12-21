@@ -1,9 +1,10 @@
 'use client';
 
+import { breakfastHours, checkInHour, checkInTime, checkOutTime, lateCheckOutTime } from '@/data/hotel';
 import { Message } from '@/i18n/Message';
 import { useLanguage } from '@/data/language';
 import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
-import { bookingPolicy, checkInHour } from '@/data/bookingPolicy';
+import { bookingPolicy, experienceCancellation } from '@/data/bookingPolicy';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -47,6 +48,9 @@ function Charges({ stay: s, final = false }: { stay: Stay; final?: boolean }) {
     const catalog = useLanguage();
     const { messages: m, count, yen } = catalog;
     const { rate, subtotal, selected, total, nights, cancel } = quote(s, catalog);
+    const breakfast = s.rate === 1 || selected.some(item => item.id === 'breakfast');
+    const late = selected.some(item => item.id === 'lateCheckout');
+    const experience = selected.some(item => item.id === 'tea' || item.id === 'shiatsu');
     return <div aria-live="polite">
         <div className="my-6 space-y-4 border-y border-stone py-6 text-[15px]">
             <p className={line}><span>{final ? s.room.name + ' · ' + count(nights,'night') : count(nights,'night') + ' × ' + yen(rate.price)}</span>{yen(subtotal)}</p>
@@ -56,8 +60,15 @@ function Charges({ stay: s, final = false }: { stay: Stay; final?: boolean }) {
             {final ? (s.rate === 2 ? m.total : m.totalDue) : <span className="font-serif text-3xl font-light">{m.total}</span>}
             <span>{yen(total)}</span>
         </p>
-        <p className="mt-3 text-[13px] text-ash">{m.taxes}.</p>
-        <p className="mt-5 text-[13px]">{s.rate === 2 ? m.advance + ' · ' + m.nonRefundable : m.payHotel + ' · ' + cancel}</p>
+        <p className="mt-3 text-[13px] text-ash">
+            {m.taxes}. {final && <>{rate.name}. </>}
+            Check-in from {checkInTime}, check-out by {checkOutTime} JST.
+            {late && <> Late check-out until {lateCheckOutTime} is subject to availability.</>}
+            {breakfast && <> Breakfast at Sumi, {breakfastHours}.</>}
+        </p>
+        <p className="mt-5 text-[13px]">{s.rate === 2 ? 'Payment at booking · ' + m.nonRefundable : m.payHotel + ' · ' + cancel}
+            {experience && <>. {experienceCancellation}</>}
+        </p>
     </div>;
 }
 
@@ -68,10 +79,10 @@ function Details({ advance }: { advance: boolean }) {
         <fieldset className="mt-12 grid gap-x-12 gap-y-7 text-sm text-ash sm:grid-cols-2 lg:gap-y-10">
             <legend className="mb-8 text-eyebrow uppercase text-[#875f35]"><Message id="leadGuest" /></legend>
             {fields.map(([label, name, type]) => <label key={name}>{m[label]}
-                <input required autoComplete={name} name={name} type={type} pattern={type === 'tel' ? '(?=.*[0-9]).{6,}' : '.*\\S.*'} />
+                <input required autoComplete={name} name={name} type={type} title={type === 'tel' ? 'Enter a telephone number with at least six characters, including a digit.' : undefined} pattern={type === 'tel' ? '(?=.*[0-9]).{6,}' : '.*\\S.*'} />
             </label>)}
-            <label><Message id="estimatedArrival" /><select name="time" defaultValue="16:00 – 17:00">
-                {Array.from({length:24-checkInHour},(_,i) => <option key={i}>{checkInHour+i}:00 – {checkInHour+i+1}:00</option>)}
+            <label><Message id="estimatedArrival" /><select name="time" defaultValue="16:00–17:00">
+                {Array.from({length:24-checkInHour},(_,i) => <option key={i}>{checkInHour+i}:00–{checkInHour+i === 23 ? '00' : checkInHour+i+1}:00</option>)}
                 <option value="other">{m.otherArrival}</option>
             </select></label>
             <label className="sm:col-span-2"><Message id="requests" />
@@ -131,11 +142,11 @@ export function Reservation() {
                 <section>
                     <Image src={entrance} alt="The sunlit entrance to NAGI in Kitahama" className="aspect-[2.4] w-full object-cover object-[center_38%] print:hidden" />
                     <h2 className="my-5 font-serif text-4xl font-light"><Message id="finding" /></h2>
-                    <p className="text-ash">Kitahama, Chuo-ku, Osaka</p>
+                    <p className="text-ash">Kitahama, Chuo-ku, Osaka, Japan</p>
                     <Link href="/location" className="mt-7 inline-flex gap-4 border-b pb-1 text-sm">Location &amp; access <ArrowUpRight className="size-4" /></Link>
                 </section>
                 <div className="grid items-center gap-8 border-t border-stone pt-9 text-sm lg:col-span-2 lg:grid-cols-[240px_auto_1fr]">
-                    <button className="primary print:hidden" onClick={() => window.print()}><Message id="save" /></button>
+                    <button className="primary print:hidden" aria-label="Print or save confirmation as a PDF" onClick={() => window.print()}><Message id="save" /></button>
                     <button className="justify-self-center border-b print:hidden" onClick={reset}><Message id="restart" /></button>
                     <p className="text-[13px] text-ash lg:justify-self-end"><Message id="demoConfirmation" /></p>
                 </div>
@@ -166,7 +177,7 @@ export function Reservation() {
                                 </div>
                                 <div className="col-span-2 flex items-center justify-between self-center lg:col-span-1 lg:flex-col-reverse lg:gap-2">
                                     <span className="lg:hidden">{yen(item.price)}</span>
-                                    <button type="button" aria-pressed={added} aria-label={item.name}
+                                    <button type="button" aria-pressed={added} aria-label={`${added ? m.remove : m.add} ${item.name}`}
                                         className="h-11 w-32 border border-night text-sm aria-pressed:bg-night aria-pressed:text-paper"
                                         onClick={() => update({ extras: added ? s.extras.filter(x => x !== item.id) : [...s.extras,item.id] })}>
                                         {added ? `${m.remove} −` : `${m.add}  ＋`}
@@ -184,7 +195,7 @@ export function Reservation() {
                             </div>
                             <Image src={s.room.photo} alt="" className="mt-6 hidden aspect-[2.25] w-full object-cover lg:block" />
                             <p className="mt-5 text-lg">{s.room.name}{s.quantity > 1 && ' × ' + s.quantity}</p>
-                            <p className="mt-2 text-sm text-ash">{date(s.arrival,false)} – {date(s.departure)} · {count(s.guests,'adult')}</p>
+                            <p className="mt-2 text-sm text-ash">{date(s.arrival, s.arrival.slice(0, 4) !== s.departure.slice(0, 4))} – {date(s.departure)} · {count(s.guests,'adult')}</p>
                             <p className="mt-1 text-sm text-ash">{rate.name} · {s.rate === 2 ? m.nonRefundable : m.flexible}</p>
                             <Charges stay={s} />
                         </div>

@@ -12,7 +12,7 @@ import strongPassion from '@/images/dining/yu/03-strong-passion.webp';
 import negroni from '@/images/dining/yu/04-negroni.webp';
 
 export const metadata = {
-    title: 'Dining & Bar | NAGI Osaka',
+    title: 'Dining & bar | NAGI Osaka',
     description: 'Explore Sumi, our courtyard restaurant, and Yū, our Japanese whisky and cocktail bar in Kitahama, Osaka.',
 };
 

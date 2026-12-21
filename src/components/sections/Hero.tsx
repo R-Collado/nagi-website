@@ -12,9 +12,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 
 const slides = [
-    { photo: courtyardDesktop, portrait: courtyardMobile, label: 'Maple courtyard' },
-    { photo: reception, label: 'Reception' },
-    { photo: lobby, label: 'Lobby' },
+    { photo: courtyardDesktop, portrait: courtyardMobile, label: 'mapleCourt' as const },
+    { photo: reception, label: 'reception' as const },
+    { photo: lobby, label: 'lobby' as const },
 ].map(({ photo, portrait, label }, index) => {
     const common = { alt: '', sizes: '100vw' };
     const { props: mobile } = getImageProps({
@@ -54,8 +54,8 @@ export function Hero() {
     return (
         <section
             data-background-ready={backgroundReady}
-            aria-label="NAGI hotel"
-            aria-roledescription="carousel"
+            aria-label={messages.heroLabel}
+            aria-roledescription={messages.carousel}
             className="relative isolate touch-pan-y touch-pinch-zoom bg-night text-paper"
             onKeyDown={event => {
                 if (event.altKey || event.metaKey || event.ctrlKey) return;
@@ -125,14 +125,15 @@ export function Hero() {
                         {messages.exploreHotel}
                     </a>
                     <span className="sr-only" aria-live="polite" aria-atomic="true">
-                        {slides[active].label}, {active + 1} of {slides.length}
+                        {messages.photoPosition.replace('{photo}', messages[slides[active].label])
+                            .replace('{index}', String(active + 1)).replace('{total}', String(slides.length))}
                     </span>
                     <div className="flex lg:hidden">
                         {slides.map(({ label }, index) => (
                             <button
                                 key={label}
                                 type="button"
-                                aria-label={`Show ${label}`}
+                                aria-label={messages.showPhoto.replace('{photo}', messages[label])}
                                 aria-pressed={active === index}
                                 onClick={() => setActive(index)}
                                 className="group grid h-11 w-9 cursor-pointer place-items-center"

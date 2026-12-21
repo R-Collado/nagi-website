@@ -1,5 +1,6 @@
 'use client';
 
+import { locationNote } from '@/data/hotel';
 import { closeDialog, openDialog } from '@/components/ui/openDialog';
 import { useRef } from 'react';
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
@@ -29,10 +30,10 @@ export function TaxiCard({ className }: { className: string }) {
                         <p lang="ja" className="font-serif text-2xl tracking-wider sm:text-3xl">大阪市中央区北浜</p>
                         <p className="mt-3 text-sm text-ash">Kitahama, Chuo-ku, Osaka, Japan</p>
                         <p lang="ja" className="mt-7 text-lg">最寄り駅　北浜駅（K14）</p>
-                        <p className="mt-2 text-sm text-ash">Nearest station　·　Kitahama K14</p>
+                        <p className="mt-2 text-sm text-ash">Nearest station　·　Kitahama (K14)</p>
                     </div>
                     <p lang="ja" className="text-sm">ホテルの詳しい住所は未定です。</p>
-                    <p className="mt-2 text-xs text-ash">Concept location　/　Street address pending</p>
+                    <p className="mt-2 text-xs text-ash">{locationNote}</p>
                 </div>
             </dialog>
         </>

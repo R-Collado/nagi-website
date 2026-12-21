@@ -1,3 +1,6 @@
+'use client';
+
+import { useLanguage } from '@/data/language';
 import { Message } from '@/i18n/Message';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -8,32 +11,33 @@ import treatments from '@/images/wellness/05-in-room-treatments.webp';
 
 const experiences = [
     {
-        title: 'Private baths',
+        title: 'baths',
         photo: baths,
         href: '/wellness#baths',
-        alt: 'Water flowing into a steaming bath beneath a lantern',
+        alt: 'bathsAlt',
         layout: 'sm:row-span-2 sm:row-start-2 lg:row-span-3 lg:row-start-1',
         crop: 'object-[center_70%] lg:aspect-[2/3]',
     },
     {
-        title: 'Tea rituals',
+        title: 'tea',
         photo: tea,
         href: '/wellness#tea',
-        alt: 'Matcha being whisked in a ceramic bowl',
+        alt: 'teaAlt',
         layout: 'sm:col-start-2 sm:row-start-2 lg:row-start-1',
         crop: 'object-[center_57%] lg:aspect-[5/3]',
     },
     {
-        title: 'In-room treatments',
+        title: 'treatments',
         photo: treatments,
         href: '/wellness#treatments',
-        alt: 'Warm oil being poured into a therapist’s palm',
+        alt: 'treatmentsAlt',
         layout: 'sm:col-start-2 sm:row-start-3 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:self-end',
         crop: 'lg:aspect-[4/5]',
     },
-];
+] as const;
 
 export function Wellness() {
+    const { messages } = useLanguage();
     return (
         <section id="wellness" aria-labelledby="wellness-title" className="bg-night px-5 py-14 text-paper sm:px-12 lg:px-9 lg:pb-24">
             <div data-scroll-reveal="" className="text-center">
@@ -53,12 +57,12 @@ export function Wellness() {
                     <Link href={href} data-scroll-reveal="" key={title} className={`relative flex flex-col ${layout}`}>
                         <Image
                             src={photo}
-                            alt={alt}
+                            alt={messages[alt]}
                             sizes="(min-width: 1440px) 465px, (min-width: 1024px) 33vw, (min-width: 640px) 45vw, 95vw"
                             className={`aspect-video w-full flex-1 object-cover sm:aspect-[4/3] ${crop}`}
                         />
                         <span className="absolute inset-0 flex items-center justify-center bg-black/35 font-serif text-title font-light sm:items-end sm:pb-5 lg:static lg:mt-4 lg:justify-between lg:bg-transparent lg:pb-0 lg:text-caption lg:italic">
-                            <span>{title}</span>
+                            <span>{messages[title]}</span>
                             <ArrowUpRight className="hidden size-5 lg:block" />
                         </span>
                     </Link>

@@ -1,3 +1,4 @@
+import { breakfastPrice, shiatsu, teaRitual } from '@/data/hotel';
 import type { Catalog } from '@/i18n/catalog';
 import { cancellationDeadline } from '@/data/bookingPolicy';
 import { rooms } from '@/data/rooms';
@@ -34,19 +35,19 @@ export function quote(s: Stay, { messages: m, locale, yen }: Catalog) {
     const nights = (Date.parse(s.departure) - Date.parse(s.arrival)) / 86400000;
     const deadline = cancellationDeadline(s.arrival);
     const cutoff = new Date(deadline).toLocaleString(locale, {
-        timeZone: 'Asia/Tokyo', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+        timeZone: 'Asia/Tokyo', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
     });
     const cancel = (Date.now() > deadline ? m.cancelEnded : m.cancelUntil).replace('{date}', cutoff);
     const price = base(s.room) * s.quantity;
     const rates = [
         { name: m.roomOnly, note: m.payHotel, condition: cancel, section: 'flexible', price },
-        { name: m.breakfastIncluded, note: m.breakfastAll, condition: cancel, section: 'flexible', price: price + 2000 * s.guests },
+        { name: m.breakfastIncluded, note: m.breakfastAll, condition: cancel, section: 'flexible', price: price + breakfastPrice * s.guests },
         { name: m.advance, note: m.payNow, condition: m.nonRefundable, section: 'advance', price: price * .9 },
     ] as const;
     const extras = ([
-        { id: 'breakfast', name: m.breakfast, photo: breakfast, text: m.breakfastText, note: m.breakfastNote.replace('{price}', yen(2000)), price: 2000 * s.guests * nights },
-        { id: 'tea', name: m.tea, photo: tea, text: m.teaText, note: m.teaNote.replace('{price}', yen(4500)), price: 4500 * s.guests },
-        { id: 'shiatsu', name: m.shiatsu, photo: massage, text: m.shiatsuText, note: m.shiatsuNote.replace('{price}', yen(14000)), price: 14000 },
+        { id: 'breakfast', name: m.breakfast, photo: breakfast, text: m.breakfastText, note: m.breakfastNote.replace('{price}', yen(breakfastPrice)), price: breakfastPrice * s.guests * nights },
+        { id: 'tea', name: m.tea, photo: tea, text: m.teaText, note: m.teaNote.replace('{price}', yen(teaRitual.price)), price: teaRitual.price * s.guests },
+        { id: 'shiatsu', name: m.shiatsu, photo: massage, text: m.shiatsuText, note: m.shiatsuNote.replace('{price}', yen(shiatsu.price)), price: shiatsu.price },
         { id: 'lateCheckout', name: m.lateCheckout, photo: rooms[0].photo, text: m.lateCheckoutText, note: m.lateCheckoutNote.replace('{price}', yen(6000)), price: 6000 * s.quantity },
     ] as const).filter(item => item.id !== 'breakfast' || s.rate !== 1);
     const selected = extras.filter(item => s.extras.includes(item.id));
