@@ -16,6 +16,16 @@ function isLanguage(value: string | null): value is Language {
     return value !== null && Object.hasOwn(languages, value);
 }
 
+function browserLanguage(): Language {
+    if (typeof navigator === 'undefined') return defaultLanguage;
+    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+    for (const locale of preferences) {
+        const code = locale?.split('-')[0].toLowerCase();
+        if (isLanguage(code)) return code;
+    }
+    return defaultLanguage;
+}
+
 function getLanguage(): Language {
     if (current) return current;
     try {
@@ -24,7 +34,7 @@ function getLanguage(): Language {
     } catch {
         // Storage can be blocked in private browsing.
     }
-    current ??= defaultLanguage;
+    current ??= browserLanguage();
     return current;
 }
 
