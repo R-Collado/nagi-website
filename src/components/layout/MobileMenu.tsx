@@ -2,12 +2,13 @@
 
 import { useLanguage } from '@/data/language';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { mainNav } from '@/data/navigation';
 
 export function MobileMenu() {
     const { messages } = useLanguage();
+    const toggle = useRef<HTMLButtonElement>(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     useEffect(() => {
@@ -37,6 +38,7 @@ export function MobileMenu() {
     return (
         <>
             <button
+                ref={toggle}
                 type="button"
                 className="-ml-2 justify-self-start p-2 lg:hidden"
                 aria-expanded={isMenuOpen}
@@ -83,7 +85,12 @@ export function MobileMenu() {
                             </li>
                         ))}
                     </ul>
-                    <div className="mt-5 text-sm"><LanguageSelector above alignLeft /></div>
+                    <div className="mt-5 text-sm">
+                        <LanguageSelector above alignLeft onSelect={() => {
+                            setIsMenuOpen(false);
+                            toggle.current?.focus({ preventScroll: true });
+                        }} />
+                    </div>
                 </nav>
             )}
         </>

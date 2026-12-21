@@ -4,9 +4,9 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { languages } from '@/i18n/catalog';
 import { useLanguage } from '@/data/language';
 
-type Props = { compact?: boolean; above?: boolean; alignLeft?: boolean };
+type Props = { compact?: boolean; above?: boolean; alignLeft?: boolean; onSelect?: () => void };
 
-export function LanguageSelector({ compact, above, alignLeft }: Props) {
+export function LanguageSelector({ compact, above, alignLeft, onSelect }: Props) {
     const { language, setLanguage, messages } = useLanguage();
     const [open, setOpen] = useState(false);
     const root = useRef<HTMLDivElement>(null);
@@ -51,7 +51,7 @@ export function LanguageSelector({ compact, above, alignLeft }: Props) {
                 {Object.entries(languages).map(([code, label]) => (
                     <button key={code} type="button" lang={code} aria-pressed={language === code}
                         className="flex min-h-11 w-full cursor-pointer items-center justify-between px-3 hover:bg-sand focus-visible:outline-gold aria-pressed:bg-sand"
-                        onClick={() => { setLanguage(code); close(); }}>
+                        onClick={() => { setLanguage(code); close(); onSelect?.(); }}>
                         {label}{language === code && <span aria-hidden="true">✓</span>}
                     </button>
                 ))}
