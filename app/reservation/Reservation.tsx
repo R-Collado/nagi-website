@@ -1,10 +1,9 @@
 'use client';
 
-import { breakfastHours, checkInHour, checkInTime, checkOutTime, lateCheckOutTime } from '@/data/hotel';
+import { checkInHour } from '@/data/hotel';
 import { Message } from '@/i18n/Message';
 import { useLanguage } from '@/data/language';
 import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
-import { bookingPolicy, experienceCancellation } from '@/data/bookingPolicy';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -61,13 +60,13 @@ function Charges({ stay: s, final = false }: { stay: Stay; final?: boolean }) {
             <span>{yen(total)}</span>
         </p>
         <p className="mt-3 text-[13px] text-ash">
-            {m.taxes}. {final && <>{rate.name}. </>}
-            Check-in from {checkInTime}, check-out by {checkOutTime} JST.
-            {late && <> Late check-out until {lateCheckOutTime} is subject to availability.</>}
-            {breakfast && <> Breakfast at Sumi, {breakfastHours}.</>}
+            <span>{m.taxes}{final && <> · {rate.name}</>}</span><br />
+            {m.stayTimes}
+            {late && <> {m.lateSummary}</>}
+            {breakfast && <> {m.breakfastSummary}</>}
         </p>
-        <p className="mt-5 text-[13px]">{s.rate === 2 ? 'Payment at booking · ' + m.nonRefundable : m.payHotel + ' · ' + cancel}
-            {experience && <>. {experienceCancellation}</>}
+        <p className="mt-5 text-[13px]">{s.rate === 2 ? m.paymentAtBooking + ' · ' + m.nonRefundable : m.payHotel + ' · ' + cancel}
+            {experience && <><br />{m.policy_experiencesText}</>}
         </p>
     </div>;
 }
@@ -79,7 +78,7 @@ function Details({ advance }: { advance: boolean }) {
         <fieldset className="mt-12 grid gap-x-12 gap-y-7 text-sm text-ash sm:grid-cols-2 lg:gap-y-10">
             <legend className="mb-8 text-eyebrow uppercase text-[#875f35]"><Message id="leadGuest" /></legend>
             {fields.map(([label, name, type]) => <label key={name}>{m[label]}
-                <input required autoComplete={name} name={name} type={type} title={type === 'tel' ? 'Enter a telephone number with at least six characters, including a digit.' : undefined} pattern={type === 'tel' ? '(?=.*[0-9]).{6,}' : '.*\\S.*'} />
+                <input required autoComplete={name} name={name} type={type} title={type === 'tel' ? m.telephoneHint : undefined} pattern={type === 'tel' ? '(?=.*[0-9]).{6,}' : '.*\\S.*'} />
             </label>)}
             <label><Message id="estimatedArrival" /><select name="time" defaultValue="16:00–17:00">
                 {Array.from({length:24-checkInHour},(_,i) => <option key={i}>{checkInHour+i}:00–{checkInHour+i === 23 ? '00' : checkInHour+i+1}:00</option>)}
@@ -103,7 +102,9 @@ export function Reservation() {
     const [s, setStay] = useState(() => initialStay(new URLSearchParams(params.toString()), rooms[selectedRoomIndex()]));
     useEffect(() => rememberRoom(s.room.number), [s.room.number]);
     const [step, setStep] = useState(0);
-    const [guest, setGuest] = useState('');
+    const [guest, setGuest] = useState({ first: '', last: '' });
+    const guestName = m.guestName.replace(/\{(first|last)\}/g, (_, key: 'first' | 'last') => guest[key]);
+    const [beforeTerms, terms, afterTerms] = m.bookingAgreement.split('*');
     const { rate, extras } = quote(s, catalog);
     const update = (patch: Partial<Stay>) => setStay({...s, ...patch});
 
@@ -115,7 +116,7 @@ export function Reservation() {
 
     function reset() {
         setStay(initialStay());
-        setGuest('');
+        setGuest({ first: '', last: '' });
         go(0);
     }
 
@@ -131,7 +132,7 @@ export function Reservation() {
             <div className="mx-auto grid w-[89%] max-w-308 gap-y-10 py-12 lg:grid-cols-[46%_45%] lg:justify-between">
                 <section>
                     <h2 className="font-serif text-5xl font-light"><Message id="stayHeading" /></h2>
-                    <p className="mt-5 break-words text-ash">{guest}　·　{count(s.guests,'adult')}　·　{count(s.quantity,'room')}</p>
+                    <p className="mt-5 break-words text-ash">{guestName}　·　{count(s.guests,'adult')}　·　{count(s.quantity,'room')}</p>
                     <div className="mt-10 grid grid-cols-2 text-lg">
                         {[m.checkIn,m.checkOut].map((label,i) => <p key={label}>
                             <span className="mb-3 block text-eyebrow uppercase text-[#875f35]">{label}</span>{date(i ? s.departure : s.arrival)}
@@ -140,13 +141,15 @@ export function Reservation() {
                     <Charges stay={s} final />
                 </section>
                 <section>
-                    <Image src={entrance} alt="The sunlit entrance to NAGI in Kitahama" className="aspect-[2.4] w-full object-cover object-[center_38%] print:hidden" />
+                    <Image src={entrance} alt={m.entranceAlt} className="aspect-[2.4] w-full object-cover object-[center_38%] print:hidden" />
                     <h2 className="my-5 font-serif text-4xl font-light"><Message id="finding" /></h2>
-                    <p className="text-ash">Kitahama, Chuo-ku, Osaka, Japan</p>
-                    <Link href="/location" className="mt-7 inline-flex gap-4 border-b pb-1 text-sm">Location &amp; access <ArrowUpRight className="size-4" /></Link>
+                    <p className="text-ash">{m.districtAddress}</p>
+                    <p className="mt-2 text-sm text-ash">{m.nearestStation}</p>
+                    <p className="mt-2 text-xs text-ash">{m.locationNote}</p>
+                    <Link href="/location" className="mt-7 inline-flex gap-4 border-b pb-1 text-sm">{m.access} <ArrowUpRight className="size-4" /></Link>
                 </section>
                 <div className="grid items-center gap-8 border-t border-stone pt-9 text-sm lg:col-span-2 lg:grid-cols-[240px_auto_1fr]">
-                    <button className="primary print:hidden" aria-label="Print or save confirmation as a PDF" onClick={() => window.print()}><Message id="save" /></button>
+                    <button className="primary print:hidden" aria-label={m.printConfirmation} onClick={() => window.print()}><Message id="save" /></button>
                     <button className="justify-self-center border-b print:hidden" onClick={reset}><Message id="restart" /></button>
                     <p className="text-[13px] text-ash lg:justify-self-end"><Message id="demoConfirmation" /></p>
                 </div>
@@ -155,7 +158,7 @@ export function Reservation() {
             event.preventDefault();
             if (step === 2) {
                 const data = new FormData(event.currentTarget);
-                setGuest(data.get('given-name') + ' ' + data.get('family-name'));
+                setGuest({ first: String(data.get('given-name')), last: String(data.get('family-name')) });
             }
             go(step + 1);
         }}>
@@ -177,7 +180,7 @@ export function Reservation() {
                                 </div>
                                 <div className="col-span-2 flex items-center justify-between self-center lg:col-span-1 lg:flex-col-reverse lg:gap-2">
                                     <span className="lg:hidden">{yen(item.price)}</span>
-                                    <button type="button" aria-pressed={added} aria-label={`${added ? m.remove : m.add} ${item.name}`}
+                                    <button type="button" aria-pressed={added} aria-label={(added ? m.removeExtra : m.addExtra).replace('{extra}', item.name)}
                                         className="h-11 w-32 border border-night text-sm aria-pressed:bg-night aria-pressed:text-paper"
                                         onClick={() => update({ extras: added ? s.extras.filter(x => x !== item.id) : [...s.extras,item.id] })}>
                                         {added ? `${m.remove} −` : `${m.add}  ＋`}
@@ -208,8 +211,9 @@ export function Reservation() {
                         <div className="mb-7 flex items-center gap-3 text-sm">
                             <input id="agreement" type="checkbox" className="size-5 shrink-0" required aria-labelledby="agreement-text" />
                             <span id="agreement-text">
-                                <label htmlFor="agreement">I agree to the </label>
-                                <BookingPolicyButton className="underline underline-offset-4">{bookingPolicy.agreement}</BookingPolicyButton>.
+                                <label htmlFor="agreement">{beforeTerms}</label>
+                                <BookingPolicyButton className="underline underline-offset-4">{terms}</BookingPolicyButton>
+                                <label htmlFor="agreement">{afterTerms}</label>
                             </span>
                         </div>
                         <button className="primary lg:max-w-86">{m.confirm}</button>

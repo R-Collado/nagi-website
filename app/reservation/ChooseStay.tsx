@@ -1,3 +1,4 @@
+import { useRoomCopy } from '@/i18n/useRoomCopy';
 import { Message } from '@/i18n/Message';
 import { useLanguage } from '@/data/language';
 import { BookingPolicyButton } from '@/components/ui/BookingPolicyDialog';
@@ -12,6 +13,8 @@ type Props = { stay: Stay; update: (patch: Partial<Stay>) => void; reset: () => 
 export function ChooseStay({ stay: s, update, reset }: Props) {
     const catalog = useLanguage();
     const { messages: m, date, count, yen } = catalog;
+    const { rooms: localRooms } = useRoomCopy();
+    const selected = localRooms.find(room => room.number === s.room.number) ?? s.room;
     const [calendar, open] = useState<'arrival' | 'departure' | null>(null);
     const { nights, rates, subtotal } = quote(s, catalog);
     const fits = (room: Stay['room']) => room.guests * s.quantity >= s.guests;
@@ -49,22 +52,22 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
             <section className="relative isolate flex min-h-80 flex-col justify-end bg-night p-[7%] text-paper lg:pb-16">
                 <Image src={s.room.photo} alt="" fill sizes="(min-width:1024px) 46vw, 100vw" className="-z-20 object-cover" />
                 <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/80 to-transparent to-65%" />
-                <p className="text-eyebrow uppercase">{s.room.number}　 /　 {s.room.view}</p>
+                <p className="text-eyebrow uppercase">{s.room.number}　 /　 {selected.view}</p>
                 <h2 className="my-6 font-serif text-5xl font-light lg:text-[5vw]">{s.room.name}</h2>
-                <p className="text-sm lg:text-base">{s.room.area} m²　 /　 {s.room.bedding}　 /　 Up to {s.room.guests} guests</p>
+                <p className="text-sm lg:text-base">{s.room.area} m²　 /　 {selected.bedding}　 /　 {m.upToGuests.replace('{count}', String(s.room.guests))}</p>
             </section>
             <section className="flex flex-col justify-center px-[6%] py-9 lg:px-[8%]">
                 <h1 className="hero-fade mb-6 font-serif text-4xl font-light lg:text-[4vw]"><Message id="chooseRoom" /><span className="float-right mt-4 text-eyebrow font-sans">01　/　04</span></h1>
-                <fieldset className="border-t border-stone" aria-label="Room type">
+                <fieldset className="border-t border-stone" aria-label={m.roomType}>
                     {rooms.map(room => <label key={room.number} className={row}>
                         <input type="radio" name="room" className="size-4 shrink-0" disabled={!fits(room)} checked={room === s.room} onChange={() => update({room})} />
                         <span className="font-serif text-2xl leading-tight font-light xl:text-3xl">{room.name}</span>
-                        <span className="ml-auto text-right text-xs xl:text-sm">{fits(room) ? 'From ' + yen(base(room)*.9) + ' per night' : `Up to ${room.guests} guests per room`}</span>
+                        <span className="ml-auto text-right text-xs xl:text-sm">{fits(room) ? m.fromNight.replace('{price}', yen(base(room)*.9)) : m.maxPerRoom.replace('{count}', String(room.guests))}</span>
                     </label>)}
                 </fieldset>
                 <h2 className="my-6 font-serif text-4xl font-light lg:text-[3vw]"><Message id="chooseRate" /></h2>
-                <fieldset className="border-t border-stone" aria-label="Room rate">
-                    {rates.map(({name, note, condition, section, price}, rate) => <div key={name} className={row + ' relative min-h-[84px] text-sm lg:text-base'}>
+                <fieldset className="border-t border-stone" aria-label={m.roomRate}>
+                    {rates.map(({name, note, condition, section, price}, rate) => <div key={rate} className={row + ' relative min-h-[84px] text-sm lg:text-base'}>
                         <input type="radio" id={`rate-${rate}`} name="rate" className="size-4 shrink-0" checked={s.rate === rate} onChange={() => update({rate})} />
                         <span>
                             <label htmlFor={`rate-${rate}`} className="cursor-pointer after:absolute after:inset-0">{name}</label>
@@ -74,7 +77,7 @@ export function ChooseStay({ stay: s, update, reset }: Props) {
                                 </BookingPolicyButton>
                             </small>
                         </span>
-                        <span className="ml-auto shrink-0 text-xs lg:text-sm">{yen(price)} per night<small className="mt-1 block text-ash">{yen(price*nights)} total</small></span>
+                        <span className="ml-auto shrink-0 text-xs lg:text-sm">{m.nightlyRate.replace('{price}', yen(price))}<small className="mt-1 block text-ash">{m.rateTotal.replace('{price}', yen(price*nights))}</small></span>
                     </div>)}
                 </fieldset>
                 <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
