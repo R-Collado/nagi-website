@@ -1,6 +1,6 @@
 import { Message } from '@/i18n/Message';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import Image from 'next/image';
+import { VenueImage } from './VenueImage';
 import { VenueHero } from './VenueHero';
 import { DiningMenu } from '@/components/ui/DiningMenu';
 import { venues } from '@/data/dining';
@@ -20,13 +20,13 @@ const dining = [
     {
         ...venues[0], hero: diningRoom, main: grill, detail: takoyaki,
         title: 'sumiHeading',
-        alt: 'Steak and spring onions cooking over charcoal at Sumi',
+        alt: 'sumiGrillAlt', detailAlt: 'sumiDetailAlt',
         copy: 'sumiText',
     },
     {
         ...venues[1], hero: counter, main: strongPassion, detail: negroni,
         title: 'yuHeading',
-        alt: 'A Strong Passion cocktail beside a lamp at Yū',
+        alt: 'yuCocktailAlt', detailAlt: 'yuDetailAlt',
         copy: 'yuText',
     },
 ] as const;
@@ -45,7 +45,14 @@ export default function DiningPage() {
                             <h2 className="hero-fade [--stagger:160ms] mt-2 font-serif text-[clamp(4rem,10vw,11rem)] leading-none font-light">{venue.name}</h2>
                         </a>
                         <div className="hero-fade [--stagger:340ms] mt-4 flex flex-wrap items-center justify-between gap-3">
-                            <span className="text-xs sm:text-sm">{venue.hours.map(hour => hour.time).join('　/　')}</span>
+                            <span className="text-xs sm:text-sm">
+                                {venue.hours.map(({ label, time }, index) => (
+                                    <span key={label}>
+                                        {index > 0 && <span aria-hidden="true">　/　</span>}
+                                        <span className="sr-only"><Message id={label} /> </span>{time}
+                                    </span>
+                                ))}
+                            </span>
                             <DiningMenu venue={venue.id} />
                         </div>
                     </VenueHero>
@@ -64,11 +71,11 @@ export default function DiningPage() {
                             </div>
                             <div data-scroll-reveal="" className={`relative aspect-[5/3] md:row-span-2 md:row-start-1 md:aspect-square ${bar ? 'md:col-start-2 md:w-[95%] md:justify-self-end' : 'md:col-start-1 md:w-[95%]'}`}>
                                 <div className={`absolute inset-0 md:bottom-[10%] ${bar ? 'md:left-[15%]' : 'md:right-[15%]'}`}>
-                                    <Image src={venue.main} alt={venue.alt} fill sizes="(min-width: 768px) 42vw, 90vw"
+                                    <VenueImage src={venue.main} alt={venue.alt} fill sizes="(min-width: 768px) 42vw, 90vw"
                                         className="object-cover" />
                                 </div>
                                 <div className={`absolute bottom-0 hidden h-[48%] w-[43%] border-[0.8vw] md:block ${bar ? 'left-0 border-night' : 'right-0 border-cream'}`}>
-                                    <Image src={venue.detail} alt="" fill sizes="20vw" className={bar ? 'object-cover object-[68%_center]' : 'object-cover'} />
+                                    <VenueImage src={venue.detail} alt={venue.detailAlt} fill sizes="20vw" className={bar ? 'object-cover object-[68%_center]' : 'object-cover'} />
                                 </div>
                             </div>
                             <div data-scroll-reveal="" className={`md:row-start-2 md:self-start ${bar ? 'md:col-start-1 md:pl-[7%]' : 'md:col-start-2 md:pl-[15%]'}`}>

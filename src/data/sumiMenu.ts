@@ -1,11 +1,13 @@
-export const sumiMenu = [
+import type { MenuSection } from './menu';
+
+export const sumiMenu: MenuSection[] = [
     {
         label: { en: 'Osaka specialities', es: 'Especialidades de Osaka', ca: 'Especialitats d’Osaka', ja: '大阪名物' },
         title: { en: 'Osaka specialities', es: 'Especialidades de Osaka', ca: 'Especialitats d’Osaka', ja: '大阪名物' },
         items: [
             {
                 name: { en: 'Sumi takoyaki', es: 'Takoyaki de Sumi', ca: 'Takoyaki de Sumi', ja: 'Sumiのたこ焼き' },
-                price: '¥1,600',
+                price: 1600,
                 description: {
                     en: 'Six golden takoyaki with tender Akashi octopus, mountain yam batter, house sauce, aonori and shaved bonito.',
                     es: 'Seis takoyaki con pulpo de Akashi, ñame de montaña, salsa de la casa, aonori y virutas de bonito.',
@@ -16,7 +18,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Wagyu okonomiyaki', es: 'Okonomiyaki de wagyu', ca: 'Okonomiyaki de wagyu', ja: '和牛のお好み焼き' },
-                price: '¥3,200',
+                price: 3200,
                 description: {
                     en: 'A savoury pancake of sweet cabbage and mountain yam, topped with grilled Japanese Black wagyu, spring onions and house sauce.',
                     es: 'Tortita salada de col y ñame con wagyu negro japonés a la plancha, cebolleta y salsa de la casa.',
@@ -27,7 +29,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Seafood okonomiyaki', es: 'Okonomiyaki de marisco', ca: 'Okonomiyaki de marisc', ja: '海鮮お好み焼き' },
-                price: '¥2,800',
+                price: 2800,
                 description: {
                     en: 'Tiger prawns, scallops, squid and cabbage, finished with bonito flakes and Japanese mayonnaise.',
                     es: 'Langostinos tigre, vieiras, calamar y col con virutas de bonito y mayonesa japonesa.',
@@ -37,7 +39,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Kushikatsu selection', es: 'Selección de kushikatsu', ca: 'Selecció de kushikatsu', ja: '串カツ盛り合わせ' },
-                price: '¥2,600',
+                price: 2600,
                 description: {
                     en: 'Five crisp skewers of wagyu, tiger prawn, pork, lotus root and seasonal vegetables with our house dipping sauce.',
                     es: 'Cinco brochetas crujientes de wagyu, langostino tigre, cerdo, raíz de loto y verduras de temporada con salsa de la casa.',
@@ -47,7 +49,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Wagyu doteyaki', es: 'Doteyaki de wagyu', ca: 'Doteyaki de wagyu', ja: '和牛のどて焼き' },
-                price: '¥1,800',
+                price: 1800,
                 description: {
                     en: 'Wagyu tendon slowly braised in white miso and sake, finished with spring onions and shichimi.',
                     es: 'Tendón de wagyu guisado a fuego lento con miso blanco y sake, cebolleta y shichimi.',
@@ -63,7 +65,7 @@ export const sumiMenu = [
         items: [
             {
                 name: { en: 'Seasonal sashimi', es: 'Sashimi de temporada', ca: 'Sashimi de temporada', ja: '旬のお造り' },
-                price: '¥3,800',
+                price: 3800,
                 description: {
                     en: 'Five varieties of seasonal fish with freshly grated wasabi, shiso and aged soy sauce.',
                     es: 'Cinco pescados de temporada con wasabi recién rallado, shiso y salsa de soja añeja.',
@@ -73,7 +75,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Charcoal-grilled edamame', es: 'Edamame a la brasa', ca: 'Edamame a la brasa', ja: '枝豆の炭火焼き' },
-                price: '¥900',
+                price: 900,
                 description: {
                     en: 'Green soybeans lightly charred in their pods and tossed with smoked sea salt.',
                     es: 'Vainas de soja verde a la brasa con sal marina ahumada.',
@@ -83,7 +85,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Dashi tamagoyaki', es: 'Tamagoyaki con dashi', ca: 'Tamagoyaki amb dashi', ja: 'だし巻き卵' },
-                price: '¥1,200',
+                price: 1200,
                 description: {
                     en: 'Japanese rolled omelette with rich bonito dashi, grated daikon and soy sauce.',
                     es: 'Tortilla japonesa enrollada con caldo de bonito, daikon rallado y salsa de soja.',
@@ -93,7 +95,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Miso-glazed aubergine', es: 'Berenjena con miso', ca: 'Albergínia amb miso', ja: 'なすの味噌田楽' },
-                price: '¥1,400',
+                price: 1400,
                 description: {
                     en: 'Roasted Japanese aubergine with sweet miso, toasted sesame and spring onions.',
                     es: 'Berenjena japonesa asada con miso dulce, sésamo tostado y cebolleta.',
@@ -109,7 +111,7 @@ export const sumiMenu = [
         items: [
             {
                 name: { en: 'Charcoal-grilled sea bass', es: 'Lubina a la brasa', ca: 'Llobarro a la brasa', ja: 'スズキの炭火焼き' },
-                price: '¥3,600',
+                price: 3600,
                 description: {
                     en: 'Crisp-skinned sea bass with seasonal greens, white miso and a wedge of fresh sudachi.',
                     es: 'Lubina de piel crujiente con verduras de temporada, miso blanco y sudachi fresco.',
@@ -120,7 +122,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Saikyo miso black cod', es: 'Bacalao negro al miso saikyo', ca: 'Bacallà negre amb miso saikyo', ja: '銀だらの西京焼き' },
-                price: '¥4,200',
+                price: 4200,
                 description: {
                     en: 'Black cod marinated for three days in Kyoto white miso, then grilled slowly over charcoal.',
                     es: 'Bacalao negro marinado tres días en miso blanco de Kioto y asado lentamente a la brasa.',
@@ -130,7 +132,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Wagyu sirloin', es: 'Lomo alto de wagyu', ca: 'Entrecot de wagyu', ja: '和牛サーロイン' },
-                price: '¥8,500',
+                price: 8500,
                 description: {
                     en: 'Japanese Black wagyu sirloin (150 g) grilled over binchotan charcoal with fresh wasabi, garlic and sea salt.',
                     es: 'Wagyu negro japonés (150 g) al carbón binchotan con wasabi fresco, ajo y sal marina.',
@@ -140,7 +142,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Charcoal-grilled chicken', es: 'Pollo a la brasa', ca: 'Pollastre a la brasa', ja: '鶏もも肉の炭火焼き' },
-                price: '¥2,800',
+                price: 2800,
                 description: {
                     en: 'Japanese free-range chicken thigh with grilled leek, yuzu kosho and lemon.',
                     es: 'Muslo de pollo de corral japonés con puerro asado, yuzu kosho y limón.',
@@ -150,7 +152,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Pork belly & spring onion', es: 'Panceta y cebolleta', ca: 'Cansalada i ceba tendra', ja: '豚ばら肉と青ねぎ' },
-                price: '¥2,600',
+                price: 2600,
                 description: {
                     en: 'Thick-cut pork belly with a caramelised soy glaze, grilled spring onions and Japanese mustard.',
                     es: 'Panceta gruesa glaseada con soja caramelizada, cebolleta a la brasa y mostaza japonesa.',
@@ -160,7 +162,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Seasonal vegetables', es: 'Verduras de temporada', ca: 'Verdures de temporada', ja: '旬の野菜' },
-                price: '¥1,900',
+                price: 1900,
                 description: {
                     en: 'Local vegetables grilled over charcoal, served with sesame and miso dipping sauces.',
                     es: 'Verduras locales a la brasa con salsas de sésamo y miso.',
@@ -176,7 +178,7 @@ export const sumiMenu = [
         items: [
             {
                 name: { en: 'Wagyu garlic rice', es: 'Arroz con wagyu y ajo', ca: 'Arròs amb wagyu i all', ja: '和牛ガーリックライス' },
-                price: '¥2,800',
+                price: 2800,
                 description: {
                     en: 'Japanese rice stir-fried with wagyu, roasted garlic and spring onions, topped with a soft egg.',
                     es: 'Arroz japonés salteado con wagyu, ajo asado y cebolleta, coronado con un huevo poco hecho.',
@@ -186,7 +188,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Seafood kamameshi', es: 'Kamameshi de marisco', ca: 'Kamameshi de marisc', ja: '海鮮釜飯' },
-                price: '¥3,200',
+                price: 3200,
                 description: {
                     en: 'Rice cooked in an individual iron pot with prawns, scallops, seasonal fish and fragrant dashi.',
                     es: 'Arroz cocido en una olla individual de hierro con langostinos, vieiras, pescado de temporada y dashi.',
@@ -197,7 +199,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Osaka kitsune udon', es: 'Kitsune udon de Osaka', ca: 'Kitsune udon d’Osaka', ja: '大阪きつねうどん' },
-                price: '¥1,600',
+                price: 1600,
                 description: {
                     en: 'Thick udon noodles in a delicate Kansai-style broth with sweet simmered fried tofu.',
                     es: 'Fideos udon gruesos en caldo suave de Kansai con tofu frito guisado en salsa dulce.',
@@ -207,7 +209,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Grilled onigiri', es: 'Onigiri a la brasa', ca: 'Onigiri a la brasa', ja: '焼きおにぎり' },
-                price: '¥1,100',
+                price: 1100,
                 description: {
                     en: 'Two charcoal-grilled rice balls brushed with aged soy sauce, served with Japanese pickles.',
                     es: 'Dos bolas de arroz a la brasa con soja añeja y encurtidos japoneses.',
@@ -223,7 +225,7 @@ export const sumiMenu = [
         items: [
             {
                 name: { en: 'Uji matcha tiramisu', es: 'Tiramisú de matcha de Uji', ca: 'Tiramisú de matcha d’Uji', ja: '宇治抹茶のティラミス' },
-                price: '¥1,400',
+                price: 1400,
                 description: {
                     en: 'Layers of mascarpone and matcha-soaked sponge dusted with finely ground Uji matcha.',
                     es: 'Capas de mascarpone y bizcocho empapado en matcha, espolvoreadas con matcha de Uji.',
@@ -233,7 +235,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Hojicha crème brûlée', es: 'Crème brûlée de hojicha', ca: 'Crème brûlée de hojicha', ja: 'ほうじ茶のクレームブリュレ' },
-                price: '¥1,200',
+                price: 1200,
                 description: {
                     en: 'Roasted green tea custard beneath a thin caramelised sugar crust.',
                     es: 'Crema de té verde tostado con una fina capa de azúcar caramelizado.',
@@ -243,7 +245,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Seasonal fruit & ice cream', es: 'Fruta de temporada y helado', ca: 'Fruita de temporada i gelat', ja: '季節の果物とアイス' },
-                price: '¥1,600',
+                price: 1600,
                 description: {
                     en: 'Japanese seasonal fruit served with Hokkaido milk ice cream.',
                     es: 'Fruta japonesa de temporada con helado de leche de Hokkaido.',
@@ -253,7 +255,7 @@ export const sumiMenu = [
             },
             {
                 name: { en: 'Warabi mochi', es: 'Warabi mochi', ca: 'Warabi mochi', ja: 'わらび餅' },
-                price: '¥1,100',
+                price: 1100,
                 description: {
                     en: 'Soft warabi mochi with roasted soybean flour and Okinawan black sugar syrup.',
                     es: 'Warabi mochi con harina de soja tostada y sirope de azúcar negro de Okinawa.',

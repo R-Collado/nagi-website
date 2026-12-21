@@ -1,11 +1,13 @@
-export const yuMenu = [
+import type { MenuSection } from './menu';
+
+export const yuMenu: MenuSection[] = [
     {
         label: { en: 'House cocktails', es: 'De la casa', ca: 'De la casa', ja: 'オリジナル' },
         title: { en: 'House cocktails', es: 'De la casa', ca: 'De la casa', ja: 'オリジナル' },
         items: [
             {
                 name: { en: 'Strong Passion' },
-                price: '¥1,800',
+                price: 1800,
                 description: {
                     en: 'Vodka, passion fruit and a dash of lime, topped with soda.',
                     es: 'Vodka, maracuyá, un toque de lima y soda.',
@@ -16,7 +18,7 @@ export const yuMenu = [
             },
             {
                 name: { en: 'The Grinch' },
-                price: '¥1,700',
+                price: 1700,
                 description: {
                     en: 'A shot of espresso, milk and blue curaçao.',
                     es: 'Espresso, leche y curaçao azul.',
@@ -27,7 +29,7 @@ export const yuMenu = [
             },
             {
                 name: { en: 'Kitahama Martini' },
-                price: '¥2,100',
+                price: 2100,
                 description: {
                     en: 'Japanese gin, dry vermouth and a twist of sudachi.',
                     es: 'Ginebra japonesa, vermut seco y piel de sudachi.',
@@ -37,7 +39,7 @@ export const yuMenu = [
             },
             {
                 name: { en: 'Maple After Dark' },
-                price: '¥2,000',
+                price: 2000,
                 description: {
                     en: 'Bourbon, maple syrup, black walnut bitters and orange peel.',
                     es: 'Bourbon, sirope de arce, bíter de nuez negra y piel de naranja.',
@@ -52,8 +54,8 @@ export const yuMenu = [
         title: { en: 'The classics', es: 'Clásicos', ca: 'Clàssics', ja: '定番' },
         items: [
             {
-                name: { en: 'Moscow Mule' },
-                price: '¥1,600',
+                name: { en: 'Moscow Mule', ja: 'モスコミュール' },
+                price: 1600,
                 description: {
                     en: 'Vodka, fresh lime and ginger beer over ice.',
                     es: 'Vodka, lima fresca y cerveza de jengibre con hielo.',
@@ -62,8 +64,8 @@ export const yuMenu = [
                 },
             },
             {
-                name: { en: 'Old Fashioned' },
-                price: '¥1,900',
+                name: { en: 'Old Fashioned', ja: 'オールドファッションド' },
+                price: 1900,
                 description: {
                     en: 'Bourbon, sugar, aromatic bitters and a twist of orange.',
                     es: 'Bourbon, azúcar, bíter aromático y piel de naranja.',
@@ -72,8 +74,8 @@ export const yuMenu = [
                 },
             },
             {
-                name: { en: 'Negroni' },
-                price: '¥1,800',
+                name: { en: 'Negroni', ja: 'ネグローニ' },
+                price: 1800,
                 description: {
                     en: 'London dry gin, Campari and sweet vermouth.',
                     es: 'Ginebra London dry, Campari y vermut dulce.',
@@ -82,8 +84,8 @@ export const yuMenu = [
                 },
             },
             {
-                name: { en: 'Daiquiri' },
-                price: '¥1,600',
+                name: { en: 'Daiquiri', ja: 'ダイキリ' },
+                price: 1600,
                 description: {
                     en: 'White rum, fresh lime and cane sugar, shaken and served up.',
                     es: 'Ron blanco, lima fresca y azúcar de caña, agitados y servidos sin hielo.',
@@ -98,8 +100,8 @@ export const yuMenu = [
         title: { en: 'Highballs & sours', es: 'Highballs y sours', ca: 'Highballs i sours', ja: 'ハイボールとサワー' },
         items: [
             {
-                name: { en: 'Yuzu Highball' },
-                price: '¥1,800',
+                name: { en: 'Yuzu Highball', es: 'Highball de yuzu', ca: 'Highball de yuzu', ja: 'ゆずハイボール' },
+                price: 1800,
                 description: {
                     en: 'Japanese whisky, fresh yuzu and chilled soda.',
                     es: 'Whisky japonés, yuzu fresco y soda fría.',
@@ -109,8 +111,8 @@ export const yuMenu = [
                 signature: true,
             },
             {
-                name: { en: 'Shiso Collins' },
-                price: '¥1,700',
+                name: { en: 'Shiso Collins', es: 'Collins de shiso', ca: 'Collins de shiso', ja: 'しそコリンズ' },
+                price: 1700,
                 description: {
                     en: 'Gin, green shiso, lemon, sugar and soda.',
                     es: 'Ginebra, shiso verde, limón, azúcar y soda.',
@@ -119,8 +121,8 @@ export const yuMenu = [
                 },
             },
             {
-                name: { en: 'Ume Sour' },
-                price: '¥1,600',
+                name: { en: 'Ume Sour', es: 'Sour de ume', ca: 'Sour d’ume', ja: '梅サワー' },
+                price: 1600,
                 description: {
                     en: 'Plum wine, barley shochu and fresh lemon.',
                     es: 'Licor de ciruela, shochu de cebada y limón fresco.',
@@ -129,8 +131,8 @@ export const yuMenu = [
                 },
             },
             {
-                name: { en: 'Ginger Highball' },
-                price: '¥1,600',
+                name: { en: 'Ginger Highball', es: 'Highball de jengibre', ca: 'Highball de gingebre', ja: 'ジンジャーハイボール' },
+                price: 1600,
                 description: {
                     en: 'Blended whisky, house ginger syrup and soda.',
                     es: 'Whisky de mezcla, sirope casero de jengibre y soda.',
@@ -139,8 +141,8 @@ export const yuMenu = [
                 },
             },
             {
-                name: { en: 'Sudachi Sour' },
-                price: '¥1,500',
+                name: { en: 'Sudachi Sour', es: 'Sour de sudachi', ca: 'Sour de sudachi', ja: 'すだちサワー' },
+                price: 1500,
                 description: {
                     en: 'Rice shochu, fresh sudachi, cane sugar and soda.',
                     es: 'Shochu de arroz, sudachi fresco, azúcar de caña y soda.',
@@ -149,8 +151,8 @@ export const yuMenu = [
                 },
             },
             {
-                name: { en: 'Hojicha Highball' },
-                price: '¥1,800',
+                name: { en: 'Hojicha Highball', es: 'Highball de hojicha', ca: 'Highball de hojicha', ja: 'ほうじ茶ハイボール' },
+                price: 1800,
                 description: {
                     en: 'Roasted green tea, Japanese whisky and soda.',
                     es: 'Té verde tostado, whisky japonés y soda.',
@@ -166,7 +168,7 @@ export const yuMenu = [
         items: [
             {
                 name: { en: 'Junmai ginjo', es: 'Junmai ginjo', ca: 'Junmai ginjo', ja: '純米吟醸' },
-                price: '¥1,500',
+                price: 1500,
                 description: {
                     en: 'Chilled sake with notes of pear and white peach. 90 ml.',
                     es: 'Sake frío con notas de pera y melocotón blanco. 90 ml.',
@@ -176,7 +178,7 @@ export const yuMenu = [
             },
             {
                 name: { en: 'Japanese single malt', es: 'Whisky japonés de malta', ca: 'Whisky japonès de malt', ja: '国産シングルモルト' },
-                price: '¥2,400',
+                price: 2400,
                 description: {
                     en: 'Served neat or over a single cube of ice. 30 ml.',
                     es: 'Solo o con un cubito de hielo. 30 ml.',
@@ -186,7 +188,7 @@ export const yuMenu = [
             },
             {
                 name: { en: 'Osaka lager', es: 'Lager de Osaka', ca: 'Lager d’Osaka', ja: '大阪のラガー' },
-                price: '¥1,100',
+                price: 1100,
                 description: {
                     en: 'A crisp local lager with a light malt finish. 330 ml.',
                     es: 'Cerveza local refrescante con un suave final de malta. 330 ml.',
@@ -202,7 +204,7 @@ export const yuMenu = [
         items: [
             {
                 name: { en: 'Maple Orchard' },
-                price: '¥1,300',
+                price: 1300,
                 description: {
                     en: 'Crisp apple juice, maple syrup, fresh lemon and soda.',
                     es: 'Zumo de manzana, sirope de arce, limón fresco y soda.',
@@ -213,7 +215,7 @@ export const yuMenu = [
             },
             {
                 name: { en: 'Ginger & yuzu', es: 'Jengibre y yuzu', ca: 'Gingebre i yuzu', ja: '生姜とゆず' },
-                price: '¥1,200',
+                price: 1200,
                 description: {
                     en: 'Fresh yuzu, house ginger syrup and soda.',
                     es: 'Yuzu fresco, sirope casero de jengibre y soda.',
@@ -223,7 +225,7 @@ export const yuMenu = [
             },
             {
                 name: { en: 'Cold-brew sencha', es: 'Sencha en frío', ca: 'Sencha en fred', ja: '水出し煎茶' },
-                price: '¥900',
+                price: 900,
                 description: {
                     en: 'Japanese green tea steeped overnight and served over ice.',
                     es: 'Té verde japonés infusionado durante la noche y servido con hielo.',

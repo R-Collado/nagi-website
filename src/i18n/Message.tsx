@@ -13,11 +13,11 @@ export function DocumentLanguage() {
 }
 
 // Keep word order, emphasis and intentional line breaks in the same message.
-export function Message({ id, emphasisClass }: { id: MessageKey; emphasisClass?: string }) {
+export function Message({ id, emphasisClass, breakClass }: { id: MessageKey; emphasisClass?: string; breakClass?: string }) {
     const { messages } = useLanguage();
     return messages[id].split('\n').map((line, index) => (
         <Fragment key={index}>
-            {index > 0 && <br />}
+            {index > 0 && <br className={breakClass} />}
             {line.split('*').map((part, i) => i % 2
                 ? <em key={i} className={emphasisClass}>{part}</em>
                 : part)}

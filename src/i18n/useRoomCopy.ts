@@ -16,7 +16,7 @@ export function useRoomCopy() {
             if (!local) return room;
             const guests = m.roomCapacity.replace('{count}', String(room.guests));
             return {
-                ...room, view: local.view, description: local.description,
+                ...room, view: local.view, bedding: local.bed, description: local.description,
                 details: `${room.area} m²   ·   ${guests}   ·   ${local.bed}`,
             };
         }),

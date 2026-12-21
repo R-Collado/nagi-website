@@ -1,4 +1,4 @@
-import type { Language } from '@/i18n/catalog';
+import type { MenuText } from '@/data/menu';
 import { useLanguage } from '@/data/language';
 import { useEffect, useRef, useState } from 'react';
 import type { VenueMenu } from '@/components/ui/DiningMenu';
@@ -13,8 +13,8 @@ function Signature({ legend = false }: { legend?: boolean }) {
 }
 
 export function MenuContent({ menu, onClose }: { menu: VenueMenu; onClose: () => void }) {
-    const { messages, language } = useLanguage();
-    function localise(copy: { en: string } & Partial<Record<Language, string>>) {
+    const { messages, language, yen } = useLanguage();
+    function localise(copy: MenuText) {
         return copy[language]?.trim() || copy.en;
     }
 
@@ -107,7 +107,7 @@ export function MenuContent({ menu, onClose }: { menu: VenueMenu; onClose: () =>
                                                 {localise(item.name)}
                                                 {item.signature && <><Signature /><span className="sr-only"> ({messages[menu.signature]})</span></>}
                                             </h4>
-                                            <span className="shrink-0 text-[13px] min-[901px]:text-[15px]">{item.price}</span>
+                                            <span className="shrink-0 text-[13px] min-[901px]:text-[15px]">{yen(item.price)}</span>
                                         </div>
                                         <p className="mt-2 text-[13px] leading-[1.6] text-balance text-(--menu-muted) min-[901px]:text-sm">{localise(item.description)}</p>
                                     </li>
